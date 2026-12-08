@@ -785,7 +785,7 @@
           p.y = canvas.height + 10;
           p.x = Math.random() * canvas.width;
         }
-if (p.x < 0) p.x = canvas.width;
+        if (p.x < 0) p.x = canvas.width;
         if (p.x > canvas.width) p.x = 0;
 
         ctx.beginPath();
@@ -804,11 +804,10 @@ if (p.x < 0) p.x = canvas.width;
     });
 
     window.onload = () => {
-     resizeCanvas();
+      resizeCanvas();
       initEmbers();
       animateEmbers();
     };
   </script>
 </body>
 </html>
-        

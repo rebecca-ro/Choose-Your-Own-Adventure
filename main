@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riders Quadrant: Threshing</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel for epic fantasy headers & Inter for clean story legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Custom Fantasy Theme Variables & Animations */
+    :root {
+      --bg-obsidian: #090b10;
+      --card-slate: rgba(17, 22, 33, 0.88);
+      --gold-primary: #d4af37;
+      --gold-glow: rgba(212, 175, 55, 0.35);
+      --crimson-accent: #dc2626;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(185, 28, 28, 0.18) 0%, transparent 50%),
+        linear-gradient(180deg, #090b10 0%, #0f1420 50%, #07080c 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-fantasy {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Glassmorphic War College Panel */
+    .war-panel {
+      background: var(--card-slate);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Glowing Gold & Crimson Interactive Buttons */
+    .btn-gold {
+      background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #aa771c 100%);
+      color: #090b10;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.55);
+      filter: brightness(1.08);
+    }
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    .choice-card {
+      background: rgba(24, 31, 46, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      transition: all 0.25s ease;
+    }
+    .choice-card:hover {
+      background: rgba(34, 44, 66, 0.95);
+      border-color: #d4af37;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Subtle Dragon Emblem Float Animation */
+    @keyframes dragonFloat {
+      0%, 100% { transform: translateY(0px); filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.35)); }
+      50% { transform: translateY(-5px); filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.45)); }
+    }
+    .dragon-emblem {
+      animation: dragonFloat 4.5s ease-in-out infinite;
+    }
+
+    /* Floating Ember Canvas Background */
+    #ember-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Smooth Fade-In for Story Paragraphs */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .story-paragraph {
+      animation: fadeSlideUp 0.55s ease forwards;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-between py-6 px-4 sm:px-6">
+
+  <!-- Animated Rising Ember Particles Background -->
+  <canvas id="ember-canvas"></canvas>
+
+  <!-- Main Container -->
+  <div class="relative z-10 w-full max-w-3xl flex flex-col gap-6">
+
+    <!-- Top Dragon Header & Title Banner -->
+    <header class="text-center flex flex-col items-center pt-2">
+      <!-- Custom SVG Dragon Crest -->
+      <div class="dragon-emblem w-24 h-24 sm:w-28 sm:h-28 mb-2 flex items-center justify-center">
+        <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dragon Crest">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#92400e" />
+            </linearGradient>
+            <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ef4444" />
+              <stop offset="100%" stop-color="#7f1d1d" />
+            </linearGradient>
+          </defs>
+          <!-- Outer Crest Ring -->
+          <circle cx="100" cy="100" r="88" stroke="url(#goldGrad)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.7" />
+          <circle cx="100" cy="100" r="80" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.4" />
+          <!-- Left Wing -->
+          <path d="M96 105 C70 85, 35 60, 18 75 C32 85, 42 98, 45 112 C56 104, 65 106, 70 118 C80 112, 88 114, 96 122 Z" fill="url(#goldGrad)" />
+          <!-- Right Wing -->
+          <path d="M104 105 C130 85, 165 60, 182 75 C168 85, 158 98, 155 112 C144 104, 135 106, 130 118 C120 112, 112 114, 104 122 Z" fill="url(#goldGrad)" />
+          <!-- Dragon Body & Coiled Tail -->
+          <path d="M100 62 C93 78, 92 105, 100 132 C108 148, 86 164, 74 156 C86 172, 118 166, 114 140 C110 115, 108 82, 100 62 Z" fill="url(#crimsonGrad)" stroke="url(#goldGrad)" stroke-width="2" />
+          <!-- Dragon Neck, Horns & Head -->
+          <path d="M100 66 L90 42 L96 48 L100 34 L104 48 L110 42 L100 66 Z" fill="url(#goldGrad)" />
+          <!-- Glowing Eye -->
+          <circle cx="100" cy="54" r="2.5" fill="#fef08a" />
+          <!-- Crossed Blades Behind Crest -->
+          <line x1="58" y1="146" x2="142" y2="54" stroke="url(#goldGrad)" stroke-width="2" opacity="0.45" />
+          <line x1="142" y1="146" x2="58" y2="54" stroke="url(#goldGrad)" stroke-width="2" opacity="0.45" />
+        </svg>
+      </div>
+
+      <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-amber-400/90 font-semibold">Basgiath War College • Interactive RPG</p>
+      <h1 class="font-fantasy text-3xl sm:text-5xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 mt-1">
+        RIDERS QUADRANT
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-base mt-1">Survive the Parapet. Claim Your Signet. Bond a Dragon.</p>
+    </header>
+
+    <!-- Live Gameplay HUD (Hidden during Setup Screen) -->
+    <section id="hud-bar" class="hidden war-panel rounded-2xl p-4 sm:p-5 transition-all duration-300">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+        <!-- Cadet & Dragon Identity -->
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">Cadet</span>
+            <span id="hud-cadet-name" class="font-fantasy font-bold text-lg text-white">---</span>
+            <span class="text-slate-500">•</span>
+            <span id="hud-signet" class="text-xs font-medium text-cyan-300 bg-cyan-950/60 border border-cyan-500/30 px-2.5 py-0.5 rounded-full">---</span>
+          </div>
+          <p class="text-xs text-slate-400">
+            Target Dragon: <span id="hud-dragon-name" class="text-amber-300 font-semibold">---</span> (<span id="hud-dragon-color" class="capitalize">---</span>)
+          </p>
+        </div>
+
+        <!-- Health & Dragon Bond Meters -->
+        <div class="flex flex-col gap-2.5">
+          <!-- Health Bar -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-red-400 uppercase tracking-wider">Cadet Health</span>
+              <span id="hud-health-text" class="text-white">100%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700/80">
+              <div id="hud-health-bar" class="h-full bg-gradient-to-r from-red-700 via-red-500 to-amber-500 transition-all duration-500 rounded-full" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Dragon Bond Bar -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-amber-400 uppercase tracking-wider">Dragon Bond</span>
+              <span id="hud-bond-text" class="text-amber-300">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700/80">
+              <div id="hud-bond-bar" class="h-full bg-gradient-to-r from-amber-600 via-yellow-400 to-amber-200 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory Strip -->
+      <div class="mt-3 pt-3 border-t border-slate-800/90 flex items-center gap-2 flex-wrap">
+        <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Gear:</span>
+        <div id="hud-inventory" class="flex flex-wrap gap-1.5">
+          <!-- Inventory badges injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: RIDER CUSTOMIZATION SETUP FORM -->
+    <main id="setup-screen" class="war-panel rounded-2xl p-6 sm:p-8">
+      <div class="border-b border-slate-800 pb-4 mb-6">
+        <h2 class="font-fantasy text-xl sm:text-2xl font-bold text-amber-300">Forge Your Rider Profile</h2>
+        <p class="text-slate-400 text-sm mt-1">Answer the five trials before stepping onto the stone parapet.</p>
+      </div>
+
+      <!-- Validation Alert Message Box (No alert() calls) -->
+      <div id="setup-error" class="hidden mb-5 p-3.5 rounded-xl bg-red-950/80 border border-red-500/60 text-red-200 text-sm flex items-center gap-2">
+        <span>⚠️</span>
+        <span id="setup-error-text">Please fill in all fields before crossing the parapet.</span>
+      </div>
+
+      <form id="rider-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
+        <!-- Question 1: Cadet Name -->
+        <div>
+          <label for="input-cadet" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
+            1. What is your cadet's name?
+          </label>
+          <input type="text" id="input-cadet" placeholder="e.g., Violet, Xaden, Rian"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
+        </div>
+
+        <!-- Question 2: Dragon Name -->
+        <div>
+          <label for="input-dragon" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
+            2. What is your dragon's name?
+          </label>
+          <input type="text" id="input-dragon" placeholder="e.g., Tairn, Sgaeyl, Andarna"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
+        </div>
+
+        <!-- Question 3: Dragon Scale Color -->
+        <div>
+          <label for="input-color" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
+            3. What color are your dragon's scales?
+          </label>
+          <input type="text" id="input-color" placeholder="e.g., Obsidian Black, Molten Gold, Emerald"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <button type="button" data-target="input-color" data-val="Obsidian Black" class="preset-pill text-xs px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400/60 text-slate-300 hover:text-amber-200 transition cursor-pointer">Obsidian Black</button>
+            <button type="button" data-target="input-color" data-val="Molten Gold" class="preset-pill text-xs px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400/60 text-slate-300 hover:text-amber-200 transition cursor-pointer">Molten Gold</button>
+            <button type="button" data-target="input-color" data-val="Emerald" class="preset-pill text-xs px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400/60 text-slate-300 hover:text-amber-200 transition cursor-pointer">Emerald</button>
+            <button type="button" data-target="input-color" data-val="Crimson" class="preset-pill text-xs px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400/60 text-slate-300 hover:text-amber-200 transition cursor-pointer">Crimson</button>
+          </div>
+        </div>
+
+        <!-- Question 4: Magic Signet Power -->
+        <div>
+          <label for="input-signet" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
+            4. What magic signet power do you wield?
+          </label>
+          <input type="text" id="input-signet" placeholder="e.g., Lightning, Shadows, Fire, Ice"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <button type="button" data-target="input-signet" data-val="Lightning" class="preset-pill text-xs px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-200 transition cursor-pointer">Lightning</button>
+            <button type="button" data-target="input-signet" data-val="Shadows" class="preset-pill text-xs px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-200 transition cursor-pointer">Shadows</button>
+            <button type="button" data-target="input-signet" data-val="Fire" class="preset-pill text-xs px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-200 transition cursor-pointer">Fire</button>
+            <button type="button" data-target="input-signet" data-val="Ice" class="preset-pill text-xs px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-200 transition cursor-pointer">Ice</button>
+            <button type="button" data-target="input-signet" data-val="Mind-Reading" class="preset-pill text-xs px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-200 transition cursor-pointer">Mind-Reading</button>
+          </div>
+        </div>
+
+        <!-- Question 5: Years of Training (Numeric Validation) -->
+        <div class="sm:col-span-2">
+          <label for="input-years" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
+            5. How many years has your cadet trained at the War College?
+          </label>
+          <input type="number" id="input-years" min="1" max="20" placeholder="e.g., 3"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
+        </div>
+
+        <!-- Submit Button -->
+        <div class="sm:col-span-2 pt-2">
+          <button type="submit" class="btn-gold w-full py-4 px-6 rounded-xl font-fantasy text-base sm:text-lg tracking-wider uppercase cursor-pointer">
+            Cross the Parapet &rarr;
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- SCREEN 2: INTERACTIVE STORY GAMEPLAY -->
+    <section id="story-screen" class="hidden war-panel rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
+      <!-- Act Badge & Scene Title -->
+      <div class="border-b border-slate-800 pb-4">
+        <span id="scene-act-badge" class="text-xs uppercase tracking-[0.25em] text-red-400 font-bold">ACT I</span>
+        <h2 id="scene-title" class="font-fantasy text-2xl sm:text-3xl font-bold text-amber-300 mt-1">The Stone Bridge</h2>
+      </div>
+
+      <!-- Recent Outcome Banner (Shows consequences of previous decision) -->
+      <div id="outcome-banner" class="hidden p-4 rounded-xl bg-slate-900/95 border-l-4 border-amber-400 text-sm sm:text-base text-slate-200 leading-relaxed">
+      </div>
+
+      <!-- Story Text Container -->
+      <div id="story-text-box" class="flex flex-col gap-4 text-slate-200 text-base sm:text-lg leading-relaxed">
+      </div>
+
+      <!-- Decision Prompt & Clickable Choice Buttons -->
+      <div id="choices-container" class="pt-4 border-t border-slate-800/90 flex flex-col gap-3">
+        <p id="decision-prompt" class="font-fantasy text-base sm:text-lg text-amber-200 font-semibold mb-1"></p>
+        <div id="choice-buttons" class="grid grid-cols-1 gap-3">
+          <!-- Choice buttons injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FINAL ENDING & STATS SUMMARY -->
+    <section id="ending-screen" class="hidden war-panel rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
+      <div class="text-center border-b border-slate-800 pb-5">
+        <span id="ending-badge" class="inline-block text-xs uppercase tracking-[0.25em] px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold mb-2">
+          THRESHING COMPLETE
+        </span>
+        <h2 id="ending-title" class="font-fantasy text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500">
+          Legendary Dragon Rider
+        </h2>
+      </div>
+
+      <!-- Ending Story Text -->
+      <div id="ending-story" class="flex flex-col gap-4 text-slate-200 text-base sm:text-lg leading-relaxed">
+      </div>
+
+      <!-- Final Stats Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+          <p class="text-xs uppercase tracking-wider text-slate-400">Final Health</p>
+          <p id="final-health" class="font-fantasy text-2xl font-bold text-red-400 mt-1">100%</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+          <p class="text-xs uppercase tracking-wider text-slate-400">Dragon Bond</p>
+          <p id="final-bond" class="font-fantasy text-2xl font-bold text-amber-400 mt-1">85%</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+          <p class="text-xs uppercase tracking-wider text-slate-400">Signet Manifested</p>
+          <p id="final-signet" class="font-fantasy text-lg font-bold text-cyan-300 mt-1 truncate">Lightning</p>
+        </div>
+      </div>
+
+      <!-- Final Gear List -->
+      <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/80 flex flex-wrap items-center gap-2">
+        <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Final Gear:</span>
+        <div id="final-inventory" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Replay Button -->
+      <button id="play-again-btn" class="btn-gold w-full py-4 px-6 rounded-xl font-fantasy text-base sm:text-lg tracking-wider uppercase cursor-pointer mt-2">
+        Enter Threshing Again ↻
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 pb-4">
+      Riders Quadrant: Threshing • Interactive Fantasy Adventure
+    </footer>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. GAME STATE & RIDER DATA
+    // ==========================================
+    const gameState = {
+      cadetName: "",
+      dragonName: "",
+      dragonColor: "",
+      signetPower: "",
+      trainingYears: 1,
+      health: 100,
+      bond: 0,
+      inventory: ["Flight Leathers", "Alloy Daggers"],
+      decisions: [], // Tracks 'A' or 'B' for each act
+      currentAct: 0
+    };
+
+    // ==========================================
+    // 2. DOM ELEMENT REFERENCES
+    // ==========================================
+    const setupScreen = document.getElementById("setup-screen");
+    const storyScreen = document.getElementById("story-screen");
+    const endingScreen = document.getElementById("ending-screen");
+    const hudBar = document.getElementById("hud-bar");
+
+    const riderForm = document.getElementById("rider-form");
+    const setupError = document.getElementById("setup-error");
+    const setupErrorText = document.getElementById("setup-error-text");
+
+    // HUD elements
+    const hudCadetName = document.getElementById("hud-cadet-name");
+    const hudSignet = document.getElementById("hud-signet");
+    const hudDragonName = document.getElementById("hud-dragon-name");
+    const hudDragonColor = document.getElementById("hud-dragon-color");
+    const hudHealthText = document.getElementById("hud-health-text");
+    const hudHealthBar = document.getElementById("hud-health-bar");
+    const hudBondText = document.getElementById("hud-bond-text");
+    const hudBondBar = document.getElementById("hud-bond-bar");
+    const hudInventory = document.getElementById("hud-inventory");
+
+    // Story elements
+    const sceneActBadge = document.getElementById("scene-act-badge");
+    const sceneTitle = document.getElementById("scene-title");
+    const outcomeBanner = document.getElementById("outcome-banner");
+    const storyTextBox = document.getElementById("story-text-box");
+    const decisionPrompt = document.getElementById("decision-prompt");
+    const choiceButtons = document.getElementById("choice-buttons");
+
+    // Ending elements
+    const endingBadge = document.getElementById("ending-badge");
+    const endingTitle = document.getElementById("ending-title");
+    const endingStory = document.getElementById("ending-story");
+    const finalHealth = document.getElementById("final-health");
+    const finalBond = document.getElementById("final-bond");
+    const finalSignet = document.getElementById("final-signet");
+    const finalInventory = document.getElementById("final-inventory");
+    const playAgainBtn = document.getElementById("play-again-btn");
+
+    // ==========================================
+    // 3. STORY ACTS & BRANCHING LOGIC
+    // ==========================================
+    function getStoryActs() {
+      const { cadetName, dragonName, dragonColor, signetPower, trainingYears, inventory } = gameState;
+
+      // Dynamic inventory bonus line for Act III
+      let gearFlavorText = "";
+      if (inventory.includes("Dragon-Scale Charm") && inventory.includes("Storm-Touched Cloak")) {
+        gearFlavorText = `Wrapped in the Storm-Touched Cloak and gripping the Dragon-Scale Charm, ${cadetName} cuts cleanly through the freezing gale while ${dragonName} locks onto the wyvern's flank.`;
+      } else if (inventory.includes("Rival's Obsidian Blade") && inventory.includes("Dragon-Scale Charm")) {
+        gearFlavorText = `With the Rival's Obsidian Blade strapped tight and the Dragon-Scale Charm humming warm against ${cadetName}'s chest, the bond with ${dragonName} surges in response to the danger.`;
+      } else if (inventory.includes("Rival's Obsidian Blade")) {
+        gearFlavorText = `Gripping the captured Rival's Obsidian Blade, ${cadetName} leans low over ${dragonName}'s neck, ready to strike at close range.`;
+      } else if (inventory.includes("Storm-Touched Cloak")) {
+        gearFlavorText = `The Storm-Touched Cloak whips violently in the gale, shielding ${cadetName} from the blinding rain as ${dragonName} banks into the storm.`;
+      }
+
+      const act3Paragraphs = [
+        `As the newly bonded riders climbed out of the scorched valley, an ear-splitting screech tore through the thunderheads. A scarred, rogue wyvern dove straight out of the storm toward the wounded cadets pinned along the canyon ridge.`,
+        `With ${dragonName} banking hard against the wind, ${cadetName} had only seconds to react before the wyvern's jaws snapped shut.`
+      ];
+      if (gearFlavorText) {
+        act3Paragraphs.push(gearFlavorText);
+      }
+
+      return [
+        // ACT I: THE STONE BRIDGE
+        {
+          act: "ACT I • THE PARAPET",
+          title: "The Stone Bridge",
+          paragraphs: [
+            `After ${trainingYears} brutal ${trainingYears === 1 ? "year" : "years"} of preparation at the War College, ${cadetName} stood at the edge of the narrow stone parapet high above the roaring gorge.`,
+            `Rain lashed across the slick stone as thunder shook the cliffs. Halfway across the bridge, a rival cadet stepped directly into ${cadetName}'s path with a drawn dagger, determined to thin the competition before Threshing even began.`
+          ],
+          prompt: `Should ${cadetName} draw their dagger and fight the rival on the bridge?`,
+          choices: [
+            {
+              key: "A",
+              label: "Draw dagger and channel signet power to fight",
+              subtext: "Aggressive • -15 Health | +20% Dragon Bond | Loot: Rival's Obsidian Blade",
+              effect: () => {
+                updateStats(-15, 20, "Rival's Obsidian Blade");
+                return `Sparks of raw ${signetPower} flared from ${cadetName}'s hands as steel clashed in the rain. Taking a shallow graze to the shoulder (-15 Health), ${cadetName} forced the rival to yield, claimed the Rival's Obsidian Blade, and crossed the parapet first.`;
+              }
+            },
+            {
+              key: "B",
+              label: "Vault along the outer ledge to outmaneuver them",
+              subtext: "Tactical • -5 Health | +10% Dragon Bond | Loot: Storm-Touched Cloak",
+              effect: () => {
+                updateStats(-5, 10, "Storm-Touched Cloak");
+                return `Keeping low against the howling wind, ${cadetName} vaulted along the rain-slicked outer stone edge, scraping their palm (-5 Health) as they slipped past the rival's reach and snatched a discarded Storm-Touched Cloak on the far landing.`;
+              }
+            }
+          ]
+        },
+
+        // ACT II: THRESHING IN THE VALLEY
+        {
+          act: "ACT II • THRESHING",
+          title: "Threshing in the Valley",
+          paragraphs: [
+            `Down in the smoke-filled Threshing valley, the ground shook with the beat of massive wings. With a deafening roar, ${dragonName}—a colossal ${dragonColor} dragon—landed directly in front of ${cadetName}, blowing scorching smoke across the scorched grass to test whether the cadet would run.`,
+            `Just yards away, a smaller, swift shadow-winged dragon watched closely from a rocky ridge, dipping one wing slightly.`
+          ],
+          prompt: `Should ${cadetName} stand their ground and channel ${signetPower} toward ${dragonName}?`,
+          choices: [
+            {
+              key: "A",
+              label: `Stand your ground and channel untamed ${signetPower} magic`,
+              subtext: "Fearless • -10 Health | +35% Dragon Bond",
+              effect: () => {
+                updateStats(-10, 35, null);
+                return `Refusing to kneel despite the blistering dragon heat (-10 Health), ${cadetName} stood firm and let waves of ${signetPower} surge outward. ${dragonName}'s golden eyes narrowed in fierce respect—an unbreakable telepathic bond snapped into place.`;
+              }
+            },
+            {
+              key: "B",
+              label: "Lower your weapon and rely on sharp tactical instinct",
+              subtext: "Calculated • +0 Health Loss | +25% Dragon Bond | Loot: Dragon-Scale Charm",
+              effect: () => {
+                updateStats(0, 25, "Dragon-Scale Charm");
+                return `${cadetName} lowered their blade, held their nerve, and stepped calmly toward the swift, cunning dragon on the ridge. Impressed by the cadet's restraint, the dragon lowered its wing and gifted a shed Dragon-Scale Charm before forging a bond.`;
+              }
+            }
+          ]
+        },
+
+        // ACT III: THE GAUNTLET / WYVERN AMBUSH
+        {
+          act: "ACT III • THE GAUNTLET",
+          title: "Wyvern Ambush Over the Canyon",
+          paragraphs: act3Paragraphs,
+          prompt: `How does ${cadetName} counter the wyvern ambush?`,
+          choices: [
+            {
+              key: "A",
+              label: `Strike head-on with a full-force ${signetPower} surge`,
+              subtext: "All-Out Power • -20 Health (Magic Burnout) | +30% Dragon Bond",
+              effect: () => {
+                const bonusBond = inventory.includes("Rival's Obsidian Blade") ? 35 : 30;
+                updateStats(-20, bonusBond, null);
+                return `Channeling every ounce of power through the fresh bond, ${cadetName} unleashed a blinding surge of ${signetPower} that drove the wyvern crashing back into the storm—leaving ${cadetName} scorched by magic burnout (-20 Health), yet legendary across the quadrant.`;
+              }
+            },
+            {
+              key: "B",
+              label: "Dive through the lightning storm to shield the trapped cadets",
+              subtext: "Precision Flight • -5 Health | +25% Dragon Bond | Loot: Wing Leader's Crest",
+              effect: () => {
+                const healthCost = inventory.includes("Storm-Touched Cloak") ? 0 : -5;
+                updateStats(healthCost, 25, "Wing Leader's Crest");
+                return `Syncing mind-to-mind with ${dragonName}, ${cadetName} dove straight through the lightning storm, using the dragon's wings to shield the pinned cadets until the squad rallied and drove the wyvern off.`;
+              }
+            }
+          ]
+        }
+      ];
+    }
+
+    // ==========================================
+    // 4. HELPER FUNCTIONS (HUD, STATS, SCREENS)
+    // ==========================================
+    function updateStats(healthDelta, bondDelta, newItem) {
+      gameState.health = Math.max(0, Math.min(100, gameState.health + healthDelta));
+      gameState.bond = Math.max(0, Math.min(100, gameState.bond + bondDelta));
+      if (newItem && !gameState.inventory.includes(newItem)) {
+        gameState.inventory.push(newItem);
+      }
+      renderHUD();
+    }
+
+    function renderHUD() {
+      hudCadetName.textContent = gameState.cadetName;
+      hudSignet.textContent = `✦ ${gameState.signetPower}`;
+      hudDragonName.textContent = gameState.dragonName;
+      hudDragonColor.textContent = gameState.dragonColor;
+
+      hudHealthText.textContent = `${gameState.health}%`;
+      hudHealthBar.style.width = `${gameState.health}%`;
+
+      hudBondText.textContent = `${gameState.bond}%`;
+      hudBondBar.style.width = `${gameState.bond}%`;
+
+      hudInventory.innerHTML = gameState.inventory
+        .map(item => `<span class="text-xs px-2.5 py-0.5 rounded-md bg-slate-800 border border-amber-500/30 text-amber-200 font-medium">${item}</span>`)
+        .join("");
+    }
+
+    function showScreen(screenElement) {
+      setupScreen.classList.add("hidden");
+      storyScreen.classList.add("hidden");
+      endingScreen.classList.add("hidden");
+      screenElement.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==========================================
+    // 5. RENDER CURRENT ACT OR ENDING
+    // ==========================================
+    function renderCurrentScene(previousOutcome = null) {
+      // Check if cadet fell in battle
+      if (gameState.health <= 0) {
+        renderEnding(true);
+        return;
+      }
+
+      const acts = getStoryActs();
+      if (gameState.currentAct >= acts.length) {
+        renderEnding(false);
+        return;
+      }
+
+      const scene = acts[gameState.currentAct];
+      sceneActBadge.textContent = scene.act;
+      sceneTitle.textContent = scene.title;
+
+      // Show previous decision outcome if available
+      if (previousOutcome) {
+        outcomeBanner.textContent = previousOutcome;
+        outcomeBanner.classList.remove("hidden");
+      } else {
+        outcomeBanner.classList.add("hidden");
+      }
+
+      // Render animated story paragraphs
+      storyTextBox.innerHTML = "";
+      scene.paragraphs.forEach((text, index) => {
+        const p = document.createElement("p");
+        p.className = "story-paragraph";
+        p.style.animationDelay = `${index * 0.12}s`;
+        p.textContent = text;
+        storyTextBox.appendChild(p);
+      });
+
+      // Render decision prompt & clickable buttons
+      decisionPrompt.textContent = scene.prompt;
+      choiceButtons.innerHTML = "";
+
+      scene.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-card text-left p-4 sm:p-5 rounded-xl cursor-pointer flex flex-col gap-1";
+        btn.innerHTML = `
+          <span class="font-semibold text-base sm:text-lg text-amber-300">${choice.label}</span>
+          <span class="text-xs text-slate-400 font-medium">${choice.subtext}</span>
+        `;
+        btn.addEventListener("click", () => {
+          gameState.decisions.push(choice.key);
+          const outcomeText = choice.effect();
+          gameState.currentAct += 1;
+          renderCurrentScene(outcomeText);
+        });
+        choiceButtons.appendChild(btn);
+      });
+    }
+
+    function renderEnding(isFallen) {
+      hudBar.classList.add("hidden");
+      showScreen(endingScreen);
+
+      const { cadetName, dragonName, dragonColor, signetPower, health, bond, decisions, inventory } = gameState;
+      const allAggressive = decisions.every(d => d === "A");
+      const allTactical = decisions.every(d => d === "B");
+
+      let title = "";
+      let badge = "";
+      let paragraphs = [];
+
+      if (isFallen) {
+        badge = "FALLEN ON THE FIELD";
+        title = "Claimed by the Storm";
+        paragraphs = [
+          `Pushing beyond human limits, ${cadetName} gave everything in the Riders Quadrant, but the combined toll of steel, dragon fire, and raw ${signetPower} proved too heavy.`,
+          `Names of the fallen are etched into the stone roll of the War College—remembered by ${dragonName} and the wing forever.`
+        ];
+      } else if (allAggressive || bond >= 80) {
+        badge = "LEGENDARY ENDING • UNSTOPPABLE FORCE";
+        title = "Apex Rider of the Quadrant";
+        paragraphs = [
+          `Fearless on the parapet, unyielding before ${dragonName}, and devastating in the skies, ${cadetName} never backed down from a single challenge during Threshing.`,
+          `Bonded to the mighty ${dragonColor} dragon ${dragonName} at ${bond}% bond strength, ${cadetName} unlocked full mastery of ${signetPower}—becoming the deadliest weapon in the Riders Quadrant.`
+        ];
+      } else if (allTactical) {
+        badge = "SHADOW ENDING • MASTER STRATEGIST";
+        title = "Shadow Strategist of the Wing";
+        paragraphs = [
+          `Outsmarting every trap without losing a drop of composure, ${cadetName} proved that sharp instincts and precision flying beat brute force every time.`,
+          `With a seamless ${bond}% telepathic link and ${health}% health intact, ${cadetName} and ${dragonName} became the quadrant's most elusive recon and strike duo.`
+        ];
+      } else {
+        badge = "BALANCED ENDING • TRUE RIDER";
+        title = "Forged in Storm and Flame";
+        paragraphs = [
+          `Knowing exactly when to unleash raw ${signetPower} and when to hold the line, ${cadetName} survived every trial Threshing threw their way.`,
+          `Side by side with the ${dragonColor} dragon ${dragonName} (${bond}% bond), ${cadetName} earned a permanent place among the elite riders of the War College.`
+        ];
+      }
+
+      endingBadge.textContent = badge;
+      endingTitle.textContent = title;
+      endingStory.innerHTML = paragraphs
+        .map((text, idx) => `<p class="story-paragraph" style="animation-delay: ${idx * 0.15}s">${text}</p>`)
+        .join("");
+
+      finalHealth.textContent = `${health}%`;
+      finalBond.textContent = `${bond}%`;
+      finalSignet.textContent = signetPower;
+      finalInventory.innerHTML = inventory
+        .map(item => `<span class="text-xs px-3 py-1 rounded-lg bg-slate-800 border border-amber-500/40 text-amber-200 font-medium">${item}</span>`)
+        .join("");
+    }
+
+    // ==========================================
+    // 6. FORM SUBMISSION & REPLAY HANDLERS
+    // ==========================================
+    // Quick-fill preset pills for Dragon Scale Color and Signet Power
+    document.querySelectorAll(".preset-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const targetInput = document.getElementById(pill.dataset.target);
+        if (targetInput) {
+          targetInput.value = pill.dataset.val;
+          targetInput.focus();
+        }
+      });
+    });
+
+    riderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const cadet = document.getElementById("input-cadet").value.trim();
+      const dragon = document.getElementById("input-dragon").value.trim();
+      const color = document.getElementById("input-color").value.trim();
+      const signet = document.getElementById("input-signet").value.trim();
+      const yearsRaw = document.getElementById("input-years").value.trim();
+      const years = parseInt(yearsRaw, 10);
+
+      if (!cadet || !dragon || !color || !signet || !yearsRaw || isNaN(years) || years < 1) {
+        setupErrorText.textContent = "Every rider must complete all five trials (and enter at least 1 year of training) before crossing the parapet.";
+        setupError.classList.remove("hidden");
+        return;
+      }
+
+      setupError.classList.add("hidden");
+
+      // Initialize fresh game state
+      gameState.cadetName = cadet;
+      gameState.dragonName = dragon;
+      gameState.dragonColor = color;
+      gameState.signetPower = signet;
+      gameState.trainingYears = years;
+      gameState.health = 100;
+      gameState.bond = 0;
+      gameState.inventory = ["Flight Leathers", "Alloy Daggers"];
+      gameState.decisions = [];
+      gameState.currentAct = 0;
+
+      renderHUD();
+      hudBar.classList.remove("hidden");
+      showScreen(storyScreen);
+      renderCurrentScene();
+    });
+
+    playAgainBtn.addEventListener("click", () => {
+      hudBar.classList.add("hidden");
+      showScreen(setupScreen);
+    });
+
+    // ==========================================
+    // 7. AMBIENT FLOATING EMBER PARTICLES
+    // ==========================================
+    const canvas = document.getElementById("ember-canvas");
+    const ctx = canvas.getContext("2d");
+    let embers = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initEmbers() {
+      embers = [];
+      const count = Math.min(45, Math.floor(window.innerWidth / 25));
+      for (let i = 0; i < count; i++) {
+        embers.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2.2 + 0.8,
+          speedY: Math.random() * 0.7 + 0.25,
+          drift: (Math.random() - 0.5) * 0.4,
+          alpha: Math.random() * 0.6 + 0.2,
+          isGold: Math.random() > 0.35
+        });
+      }
+    }
+
+    function animateEmbers() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      embers.forEach(p => {
+        p.y -= p.speedY;
+        p.x += p.drift;
+
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.isGold
+          ? `rgba(212, 175, 55, ${p.alpha})`
+          : `rgba(239, 68, 68, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateEmbers);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initEmbers();
+    });
+
+    window.onload = () => {
+     resizeCanvas();
+      initEmbers();
+      animateEmbers();
+    };
+  </script>
+</body>
+</html>
+        

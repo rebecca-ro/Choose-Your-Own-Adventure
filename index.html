@@ -4,15 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cinder Spire: The Bonding Trial</title>
+  <!-- Tailwind CSS for responsive layout and dark-fantasy UI styling -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel for epic fantasy headers & Inter for clean story legibility -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-obsidian: #090b10;
-      --card-slate: rgba(17, 22, 33, 0.88);
+      --bg-obsidian: #06080d;
+      --card-slate: rgba(13, 17, 26, 0.86);
       --gold-primary: #d4af37;
       --gold-glow: rgba(212, 175, 55, 0.35);
       --crimson-accent: #dc2626;
@@ -21,124 +23,240 @@
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-obsidian);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
-        radial-gradient(circle at 85% 90%, rgba(185, 28, 28, 0.18) 0%, transparent 50%),
-        linear-gradient(180deg, #090b10 0%, #0f1420 50%, #07080c 100%);
       color: #e2e8f0;
       min-height: 100vh;
       overflow-x: hidden;
+      margin: 0;
     }
 
     .font-fantasy {
       font-family: 'Cinzel', serif;
     }
 
+    /* Glassmorphic Citadel Panel */
     .war-panel {
       background: var(--card-slate);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
+    /* Glowing Gold Interactive Button */
     .btn-gold {
-      background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #aa771c 100%);
-      color: #090b10;
-      font-weight: 700;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      background: linear-gradient(135deg, #9a6b0c 0%, #e5be46 48%, #9e7114 100%);
+      color: #07090e;
+      font-weight: 800;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
     .btn-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.55);
-      filter: brightness(1.08);
+      box-shadow: 0 8px 28px rgba(212, 175, 55, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      filter: brightness(1.07);
     }
     .btn-gold:active {
       transform: translateY(0);
     }
 
+    /* Interactive Choice Card */
     .choice-card {
-      background: rgba(24, 31, 46, 0.9);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      transition: all 0.25s ease;
+      background: rgba(20, 26, 40, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .choice-card:hover {
-      background: rgba(34, 44, 66, 0.95);
-      border-color: #d4af37;
+      background: rgba(31, 41, 63, 0.96);
+      border-color: #facc15;
       transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.22);
     }
 
-    @keyframes dragonFloat {
-      0%, 100% { transform: translateY(0px); filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.35)); }
-      50% { transform: translateY(-5px); filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.45)); }
+    /* Heraldic Medallion Subtle Float & Glow */
+    @keyframes crestPulse {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.35));
+      }
+      50% {
+        transform: translateY(-5px) scale(1.02);
+        filter: drop-shadow(0 0 24px rgba(239, 68, 68, 0.45));
+      }
     }
-    .dragon-emblem {
-      animation: dragonFloat 4.5s ease-in-out infinite;
+    .heraldic-crest {
+      animation: crestPulse 5s ease-in-out infinite;
     }
 
-    #ember-canvas {
+    /* Full-Bleed Atmospheric Citadel Backdrop Canvas */
+    #backdrop-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 0;
     }
 
+    /* 2D Interactive Scene Canvas Stage */
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      min-height: 210px;
+      max-height: 360px;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.65);
+      background: #070a12;
+    }
+
+    .stage-frame canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Smooth Fade-In for Story Paragraphs */
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .story-paragraph {
-      animation: fadeSlideUp 0.55s ease forwards;
+      animation: fadeSlideUp 0.5s ease forwards;
     }
   </style>
 </head>
 <body class="relative flex flex-col items-center justify-between py-6 px-4 sm:px-6">
 
-  <canvas id="ember-canvas"></canvas>
+  <!-- Full-Bleed Animated Valkor Citadel Stormy Backdrop Canvas -->
+  <canvas id="backdrop-canvas"></canvas>
 
+  <!-- Floating Audio Toggle Button (Synthesized Web Audio Ambience & SFX) -->
+  <div class="fixed top-4 right-4 z-30">
+    <button id="audio-toggle-btn" type="button" aria-label="Toggle Atmospheric Sound"
+      class="war-panel px-3.5 py-2 rounded-full text-xs font-semibold text-amber-300 hover:text-amber-100 hover:border-amber-400 transition flex items-center gap-2 cursor-pointer">
+      <span id="audio-icon">🔇</span>
+      <span id="audio-label" class="hidden sm:inline">Sound Off</span>
+    </button>
+  </div>
+
+  <!-- Main Foreground Container -->
   <div class="relative z-10 w-full max-w-3xl flex flex-col gap-6">
 
-    <!-- Top Header & Crest -->
-    <header class="text-center flex flex-col items-center pt-2">
-      <div class="dragon-emblem w-24 h-24 sm:w-28 sm:h-28 mb-2 flex items-center justify-center">
-        <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Drake Crest">
+    <!-- Top Header & Asymmetric AAA Heraldic Side-Profile Wyvern-Astrolabe Seal -->
+    <header class="text-center flex flex-col items-center pt-1">
+      <div class="heraldic-crest w-36 h-36 sm:w-40 sm:h-40 mb-2 flex items-center justify-center">
+        <svg viewBox="0 0 280 280" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Valkor Citadel Wyvern-Astrolabe Seal">
           <defs>
-            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fde047" />
-              <stop offset="50%" stop-color="#d4af37" />
-              <stop offset="100%" stop-color="#92400e" />
+            <linearGradient id="bevelGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="28%" stop-color="#eab308" />
+              <stop offset="68%" stop-color="#854d0e" />
+              <stop offset="100%" stop-color="#fde047" />
             </linearGradient>
-            <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ef4444" />
-              <stop offset="100%" stop-color="#7f1d1d" />
+            <linearGradient id="obsidianPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="45%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#020617" />
             </linearGradient>
+            <linearGradient id="wyvernFlame" x1="0%" y1="50%" x2="100%" y2="35%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="30%" stop-color="#f97316" />
+              <stop offset="75%" stop-color="#dc2626" />
+              <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="sealAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.25" />
+              <stop offset="65%" stop-color="#dc2626" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
           </defs>
-          <circle cx="100" cy="100" r="88" stroke="url(#goldGrad)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.7" />
-          <circle cx="100" cy="100" r="80" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.4" />
-          <path d="M96 105 C70 85, 35 60, 18 75 C32 85, 42 98, 45 112 C56 104, 65 106, 70 118 C80 112, 88 114, 96 122 Z" fill="url(#goldGrad)" />
-          <path d="M104 105 C130 85, 165 60, 182 75 C168 85, 158 98, 155 112 C144 104, 135 106, 130 118 C120 112, 112 114, 104 122 Z" fill="url(#goldGrad)" />
-          <path d="M100 62 C93 78, 92 105, 100 132 C108 148, 86 164, 74 156 C86 172, 118 166, 114 140 C110 115, 108 82, 100 62 Z" fill="url(#crimsonGrad)" stroke="url(#goldGrad)" stroke-width="2" />
-          <path d="M100 66 L90 42 L96 48 L100 34 L104 48 L110 42 L100 66 Z" fill="url(#goldGrad)" />
-          <circle cx="100" cy="54" r="2.5" fill="#fef08a" />
-          <line x1="58" y1="146" x2="142" y2="54" stroke="url(#goldGrad)" stroke-width="2" opacity="0.45" />
-          <line x1="142" y1="146" x2="58" y2="54" stroke="url(#goldGrad)" stroke-width="2" opacity="0.45" />
+
+          <!-- Ambient Radial Aura -->
+          <circle cx="140" cy="140" r="134" fill="url(#sealAura)" />
+
+          <!-- Outer Celestial Astrolabe Rings (Asymmetric Offset Arcs) -->
+          <circle cx="140" cy="140" r="112" stroke="url(#bevelGold)" stroke-width="1.5" stroke-dasharray="18 6 3 6" opacity="0.75" />
+          <circle cx="140" cy="140" r="102" fill="#070a12" fill-opacity="0.92" stroke="url(#bevelGold)" stroke-width="2.6" />
+          <circle cx="140" cy="140" r="92" stroke="#92400e" stroke-width="1.2" opacity="0.85" />
+
+          <!-- Asymmetric Sunburst / Eclipse Crescent Inside Seal -->
+          <path d="M140 52 A88 88 0 1 0 218 180 A74 74 0 1 1 140 52 Z" fill="url(#bevelGold)" opacity="0.22" />
+
+          <!-- Sharp Cardinal & Ordinal Astrolabe Finials -->
+          <polygon points="140,14 146,34 140,42 134,34" fill="url(#bevelGold)" />
+          <polygon points="140,266 146,246 140,238 134,246" fill="url(#bevelGold)" />
+          <polygon points="14,140 34,134 42,140 34,146" fill="url(#bevelGold)" />
+          <polygon points="266,140 246,134 238,140 246,146" fill="url(#bevelGold)" />
+          <polygon points="56,56 72,66 66,72" fill="url(#bevelGold)" opacity="0.85" />
+          <polygon points="224,224 208,214 214,208" fill="url(#bevelGold)" opacity="0.85" />
+
+          <!-- Geometric Golden-Crimson Flame Plume Exhaled Rightward -->
+          <g>
+            <path d="M168 122 L248 92 L222 116 L256 120 L214 136 L242 148 L172 134 Z" fill="url(#wyvernFlame)" />
+            <polygon points="172,124 226,106 196,125 230,130 174,132" fill="#fef08a" opacity="0.85" />
+          </g>
+
+          <!-- Swept Back-Sweeping Side-Profile Wyvern Wing Crest (Left Side) -->
+          <g>
+            <path d="M98 158 C66 142, 46 106, 56 68 C68 88, 78 104, 82 120 C90 106, 98 98, 108 112 Z"
+                  fill="url(#obsidianPlate)" stroke="url(#bevelGold)" stroke-width="1.8" />
+            <path d="M96 154 C74 132, 60 102, 56 68" stroke="url(#bevelGold)" stroke-width="2" />
+            <polygon points="56,68 48,56 62,64" fill="url(#bevelGold)" />
+          </g>
+
+          <!-- Fierce Side-Profile Armored Wyvern Neck & Jaw (Facing Right) -->
+          <g>
+            <!-- Swept-Back Crown Horns -->
+            <path d="M116 98 C92 78, 68 72, 48 76 C70 84, 88 94, 106 110 Z" fill="url(#bevelGold)" />
+            <path d="M126 94 C106 72, 86 60, 68 58 C88 68, 102 82, 114 98 Z" fill="url(#obsidianPlate)" stroke="url(#bevelGold)" stroke-width="1.5" />
+            <polygon points="134,92 122,74 140,89" fill="url(#bevelGold)" />
+
+            <!-- Layered Armored Neck Plates -->
+            <path d="M84 212 C82 174, 92 138, 112 110 L144 128 C134 156, 134 186, 146 214 Z"
+                  fill="url(#obsidianPlate)" stroke="url(#bevelGold)" stroke-width="2.2" />
+            <!-- Neck Armor Scales / Chevrons -->
+            <path d="M90 192 L114 182 L136 194 M92 172 L115 162 L135 174 M98 152 L118 142 L135 154"
+                  stroke="url(#bevelGold)" stroke-width="1.6" stroke-linejoin="round" />
+
+            <!-- Dorsal Neck Spines -->
+            <polygon points="94,144 76,136 99,130" fill="url(#bevelGold)" />
+            <polygon points="86,168 68,162 90,154" fill="url(#bevelGold)" />
+            <polygon points="83,192 66,188 85,178" fill="url(#bevelGold)" />
+
+            <!-- Upper Skull, Brow Ridge & Hooked Snout -->
+            <path d="M110 108 L134 90 L164 98 L186 114 L176 122 L154 118 L142 124 L116 120 Z"
+                  fill="url(#obsidianPlate)" stroke="url(#bevelGold)" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Nasal Horn & Fang -->
+            <polygon points="178,108 188,98 183,113" fill="url(#bevelGold)" />
+            <polygon points="168,119 172,128 163,120" fill="#fef9c3" />
+
+            <!-- Hinged Lower Jaw (Roaring Open) -->
+            <path d="M132 124 L148 134 L176 138 L168 146 L138 144 L122 132 Z"
+                  fill="url(#obsidianPlate)" stroke="url(#bevelGold)" stroke-width="2" stroke-linejoin="round" />
+            <!-- Lower Fang & Glowing Maw Core -->
+            <polygon points="166,137 169,129 161,136" fill="#fef9c3" />
+            <polygon points="142,123 166,123 164,134 144,131" fill="#f97316" opacity="0.85" />
+
+            <!-- Razor Slit Pupil & Armored Brow -->
+            <polygon points="138,104 152,102 148,110 137,109" fill="#fef08a" />
+            <line x1="144" y1="102" x2="144" y2="110" stroke="#7f1d1d" stroke-width="1.6" />
+          </g>
         </svg>
       </div>
 
-      <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-amber-400/90 font-semibold">Valkor Citadel • Interactive RPG</p>
-      <h1 class="font-fantasy text-3xl sm:text-5xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 mt-1">
+      <p class="text-xs sm:text-sm uppercase tracking-[0.32em] text-amber-400/90 font-semibold">Valkor Citadel • Interactive 2D RPG</p>
+      <h1 class="font-fantasy text-3xl sm:text-5xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 mt-1 drop-shadow">
         CINDER SPIRE
       </h1>
-      <p class="text-slate-400 text-sm sm:text-base mt-1">Cross the Gale Span. Awaken Your Affinity. Forge a Bond.</p>
+      <p class="text-slate-300/90 text-sm sm:text-base mt-1">Cross the Gale Span. Awaken Your Affinity. Forge a Bond.</p>
     </header>
 
-    <!-- Live Gameplay HUD -->
+    <!-- Live Gameplay HUD (Hidden during Setup Screen) -->
     <section id="hud-bar" class="hidden war-panel rounded-2xl p-4 sm:p-5 transition-all duration-300">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+        <!-- Cadet & Drake Identity -->
         <div class="flex flex-col gap-1">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-xs uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">Cadet</span>
@@ -151,6 +269,7 @@
           </p>
         </div>
 
+        <!-- Health & Drake Bond Meters -->
         <div class="flex flex-col gap-2.5">
           <div>
             <div class="flex justify-between text-xs font-semibold mb-1">
@@ -174,25 +293,28 @@
         </div>
       </div>
 
+      <!-- Inventory Strip -->
       <div class="mt-3 pt-3 border-t border-slate-800/90 flex items-center gap-2 flex-wrap">
         <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Gear:</span>
         <div id="hud-inventory" class="flex flex-wrap gap-1.5"></div>
       </div>
     </section>
 
-    <!-- SCREEN 1: SETUP FORM -->
+    <!-- SCREEN 1: RIDER CUSTOMIZATION SETUP FORM -->
     <main id="setup-screen" class="war-panel rounded-2xl p-6 sm:p-8">
       <div class="border-b border-slate-800 pb-4 mb-6">
         <h2 class="font-fantasy text-xl sm:text-2xl font-bold text-amber-300">Forge Your Rider Profile</h2>
-        <p class="text-slate-400 text-sm mt-1">Complete your dossier before stepping onto the wind-swept span.</p>
+        <p class="text-slate-400 text-sm mt-1">Complete your dossier before stepping onto the wind-swept viaduct of Valkor Citadel.</p>
       </div>
 
-      <div id="setup-error" class="hidden mb-5 p-3.5 rounded-xl bg-red-950/80 border border-red-500/60 text-red-200 text-sm flex items-center gap-2">
+      <!-- Inline Validation Banner (No alert() calls) -->
+      <div id="setup-error" class="hidden mb-5 p-3.5 rounded-xl bg-red-950/85 border border-red-500/60 text-red-200 text-sm flex items-center gap-2">
         <span>⚠️</span>
         <span id="setup-error-text">Please fill in all fields before crossing the span.</span>
       </div>
 
       <form id="rider-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
+        <!-- 1. Cadet Name -->
         <div>
           <label for="input-cadet" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
             1. What is your cadet's name?
@@ -201,6 +323,7 @@
             class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
         </div>
 
+        <!-- 2. Drake Name -->
         <div>
           <label for="input-drake" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
             2. What is your drake's name?
@@ -209,6 +332,7 @@
             class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
         </div>
 
+        <!-- 3. Drake Scale Color -->
         <div>
           <label for="input-color" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
             3. What color are your drake's scales?
@@ -223,6 +347,7 @@
           </div>
         </div>
 
+        <!-- 4. Magic Affinity -->
         <div>
           <label for="input-affinity" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
             4. What magic affinity do you wield?
@@ -238,6 +363,7 @@
           </div>
         </div>
 
+        <!-- 5. Years of Training -->
         <div class="sm:col-span-2">
           <label for="input-years" class="block text-xs uppercase tracking-wider font-semibold text-amber-300/90 mb-2">
             5. How many years has your cadet trained at Valkor Citadel?
@@ -246,6 +372,7 @@
             class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
         </div>
 
+        <!-- Submit Button -->
         <div class="sm:col-span-2 pt-2">
           <button type="submit" class="btn-gold w-full py-4 px-6 rounded-xl font-fantasy text-base sm:text-lg tracking-wider uppercase cursor-pointer">
             Step Onto the Gale Span &rarr;
@@ -254,26 +381,40 @@
       </form>
     </main>
 
-    <!-- SCREEN 2: STORY GAMEPLAY -->
-    <section id="story-screen" class="hidden war-panel rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
-      <div class="border-b border-slate-800 pb-4">
-        <span id="scene-act-badge" class="text-xs uppercase tracking-[0.25em] text-red-400 font-bold">ACT I</span>
-        <h2 id="scene-title" class="font-fantasy text-2xl sm:text-3xl font-bold text-amber-300 mt-1">The Gale Span</h2>
+    <!-- SCREEN 2: INTERACTIVE 2D CANVAS STAGE & STORY GAMEPLAY -->
+    <section id="story-screen" class="hidden war-panel rounded-2xl p-5 sm:p-8 flex flex-col gap-5">
+      <!-- Act Header -->
+      <div class="border-b border-slate-800 pb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span id="scene-act-badge" class="text-xs uppercase tracking-[0.25em] text-red-400 font-bold">ACT I</span>
+          <h2 id="scene-title" class="font-fantasy text-2xl sm:text-3xl font-bold text-amber-300 mt-0.5">The Wind-Lashed Viaduct</h2>
+        </div>
+        <span id="scene-weather-tag" class="text-xs px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-300">
+          ⛈️ Gale Storm
+        </span>
       </div>
 
+      <!-- Interactive 2D <canvas> Stage Directly Above Story Text -->
+      <div class="stage-frame">
+        <canvas id="scene-canvas"></canvas>
+      </div>
+
+      <!-- Consequence Banner from Previous Choice -->
       <div id="outcome-banner" class="hidden p-4 rounded-xl bg-slate-900/95 border-l-4 border-amber-400 text-sm sm:text-base text-slate-200 leading-relaxed"></div>
 
-      <div id="story-text-box" class="flex flex-col gap-4 text-slate-200 text-base sm:text-lg leading-relaxed"></div>
+      <!-- Narrative Paragraphs -->
+      <div id="story-text-box" class="flex flex-col gap-3.5 text-slate-200 text-base sm:text-lg leading-relaxed"></div>
 
+      <!-- Clickable Choices -->
       <div id="choices-container" class="pt-4 border-t border-slate-800/90 flex flex-col gap-3">
         <p id="decision-prompt" class="font-fantasy text-base sm:text-lg text-amber-200 font-semibold mb-1"></p>
         <div id="choice-buttons" class="grid grid-cols-1 gap-3"></div>
       </div>
     </section>
 
-    <!-- SCREEN 3: ENDING SUMMARY -->
-    <section id="ending-screen" class="hidden war-panel rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
-      <div class="text-center border-b border-slate-800 pb-5">
+    <!-- SCREEN 3: FINAL ENDING & 2D ENDING CANVAS STAGE -->
+    <section id="ending-screen" class="hidden war-panel rounded-2xl p-5 sm:p-8 flex flex-col gap-6">
+      <div class="text-center border-b border-slate-800 pb-4">
         <span id="ending-badge" class="inline-block text-xs uppercase tracking-[0.25em] px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold mb-2">
           TRIAL COMPLETE
         </span>
@@ -282,9 +423,16 @@
         </h2>
       </div>
 
+      <!-- 2D Canvas Ending Scene Stage -->
+      <div class="stage-frame">
+        <canvas id="ending-canvas"></canvas>
+      </div>
+
+      <!-- Ending Narrative -->
       <div id="ending-story" class="flex flex-col gap-4 text-slate-200 text-base sm:text-lg leading-relaxed"></div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+      <!-- Final Stats Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
           <p class="text-xs uppercase tracking-wider text-slate-400">Final Health</p>
           <p id="final-health" class="font-fantasy text-2xl font-bold text-red-400 mt-1">100%</p>
@@ -299,35 +447,181 @@
         </div>
       </div>
 
+      <!-- Final Gear List -->
       <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/80 flex flex-wrap items-center gap-2">
         <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Final Gear:</span>
         <div id="final-inventory" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <button id="play-again-btn" class="btn-gold w-full py-4 px-6 rounded-xl font-fantasy text-base sm:text-lg tracking-wider uppercase cursor-pointer mt-2">
+      <!-- Replay Button -->
+      <button id="play-again-btn" class="btn-gold w-full py-4 px-6 rounded-xl font-fantasy text-base sm:text-lg tracking-wider uppercase cursor-pointer mt-1">
         Enter the Trial Again ↻
       </button>
     </section>
 
-    <footer class="text-center text-xs text-slate-500 pb-4">
-      Cinder Spire • Original Dark-Fantasy Drake Rider RPG
+    <footer class="text-center text-xs text-slate-400/80 pb-4">
+      Cinder Spire • Original Dark-Fantasy 2D Drake Rider RPG
     </footer>
   </div>
 
   <script>
+    // =========================================================================
+    // 1. GAME STATE & DYNAMIC COLOR RESOLVER
+    // =========================================================================
     const gameState = {
       cadetName: "",
       drakeName: "",
-      drakeColor: "",
-      affinityPower: "",
+      drakeColor: "Obsidian Black",
+      affinityPower: "Stormcall",
       trainingYears: 1,
       health: 100,
       bond: 0,
       inventory: ["Flight Leathers", "Alloy Daggers"],
       decisions: [],
-      currentAct: 0
+      currentAct: 0,
+      isEnding: false,
+      endingType: "legendary", // 'fallen' | 'legendary' | 'survived'
+      actionFlash: null // { type: 'magic' | 'vault' | 'bond', timer: 1.0, color: '#38bdf8' }
     };
 
+    // Maps user-typed or preset drake scale colors into rich primary/highlight/glow palettes
+    function resolveDrakePalette(colorInput) {
+      const c = (colorInput || "").toLowerCase().trim();
+      if (c.includes("gold") || c.includes("amber") || c.includes("yellow") || c.includes("sun")) {
+        return { body: "#b45309", scale: "#f59e0b", wing: "#78350f", highlight: "#fef08a", eye: "#ffffff", glow: "rgba(251, 191, 36, 0.45)" };
+      }
+      if (c.includes("emerald") || c.includes("green") || c.includes("jade") || c.includes("forest")) {
+        return { body: "#065f46", scale: "#10b981", wing: "#022c22", highlight: "#6ee7b7", eye: "#fef08a", glow: "rgba(16, 185, 129, 0.45)" };
+      }
+      if (c.includes("crimson") || c.includes("red") || c.includes("scarlet") || c.includes("ruby") || c.includes("blood")) {
+        return { body: "#7f1d1d", scale: "#dc2626", wing: "#450a0a", highlight: "#fca5a5", eye: "#fde047", glow: "rgba(239, 68, 68, 0.45)" };
+      }
+      if (c.includes("blue") || c.includes("sapphire") || c.includes("cobalt") || c.includes("ice") || c.includes("frost")) {
+        return { body: "#1e3a8a", scale: "#3b82f6", wing: "#0f172a", highlight: "#93c5fd", eye: "#fef08a", glow: "rgba(59, 130, 246, 0.45)" };
+      }
+      if (c.includes("silver") || c.includes("white") || c.includes("pearl") || c.includes("ghost")) {
+        return { body: "#475569", scale: "#cbd5e1", wing: "#1e293b", highlight: "#f8fafc", eye: "#38bdf8", glow: "rgba(226, 232, 240, 0.45)" };
+      }
+      if (c.includes("violet") || c.includes("purple") || c.includes("amethyst")) {
+        return { body: "#4c1d95", scale: "#8b5cf6", wing: "#2e1065", highlight: "#ddd6fe", eye: "#fde047", glow: "rgba(139, 92, 246, 0.45)" };
+      }
+      // Default: Obsidian Black with molten embers
+      return { body: "#111827", scale: "#1f2937", wing: "#030712", highlight: "#64748b", eye: "#f59e0b", glow: "rgba(245, 158, 11, 0.35)" };
+    }
+
+    function resolveAffinityColor(affinityInput) {
+      const a = (affinityInput || "").toLowerCase();
+      if (a.includes("storm") || a.includes("light") || a.includes("thunder")) return "#38bdf8";
+      if (a.includes("shadow") || a.includes("dark") || a.includes("void")) return "#a855f7";
+      if (a.includes("ember") || a.includes("fire") || a.includes("flame")) return "#f97316";
+      if (a.includes("frost") || a.includes("ice") || a.includes("cold")) return "#67e8f9";
+      if (a.includes("mind") || a.includes("psychic") || a.includes("sense")) return "#f472b6";
+      return "#facc15";
+    }
+
+    // =========================================================================
+    // 2. SYNTHESIZED WEB AUDIO (ZERO EXTERNAL FILES NEEDED)
+    // =========================================================================
+    const soundEngine = {
+      enabled: false,
+      ctx: null,
+      windGain: null,
+
+      toggle() {
+        this.enabled = !this.enabled;
+        const icon = document.getElementById("audio-icon");
+        const label = document.getElementById("audio-label");
+        icon.textContent = this.enabled ? "🔊" : "🔇";
+        label.textContent = this.enabled ? "Sound On" : "Sound Off";
+
+        if (this.enabled) {
+          this.init();
+          if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+          if (this.windGain) this.windGain.gain.setTargetAtTime(0.04, this.ctx.currentTime, 0.4);
+          this.playChime(520, 0.18);
+        } else if (this.windGain && this.ctx) {
+          this.windGain.gain.setTargetAtTime(0.0, this.ctx.currentTime, 0.2);
+        }
+      },
+
+      init() {
+        if (this.ctx) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+
+          // Soft low-pass filtered noise for distant citadel wind ambience
+          const bufferSize = this.ctx.sampleRate * 2;
+          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            output[i] = Math.random() * 2 - 1;
+          }
+
+          const whiteNoise = this.ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          whiteNoise.loop = true;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 260;
+
+          this.windGain = this.ctx.createGain();
+          this.windGain.gain.value = 0.04;
+
+          whiteNoise.connect(filter);
+          filter.connect(this.windGain);
+          this.windGain.connect(this.ctx.destination);
+          whiteNoise.start(0);
+        } catch (err) {
+          // Graceful fallback if browser blocks Web Audio
+        }
+      },
+
+      playChime(freq = 440, duration = 0.25) {
+        if (!this.enabled || !this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.35, this.ctx.currentTime + duration);
+
+          gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {}
+      },
+
+      playThunder() {
+        if (!this.enabled || !this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(95, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(34, this.ctx.currentTime + 0.55);
+
+          gain.gain.setValueAtTime(0.09, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.6);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.6);
+        } catch (e) {}
+      }
+    };
+
+    document.getElementById("audio-toggle-btn").addEventListener("click", () => soundEngine.toggle());
+
+    // =========================================================================
+    // 3. DOM REFERENCES
+    // =========================================================================
     const setupScreen = document.getElementById("setup-screen");
     const storyScreen = document.getElementById("story-screen");
     const endingScreen = document.getElementById("ending-screen");
@@ -349,6 +643,7 @@
 
     const sceneActBadge = document.getElementById("scene-act-badge");
     const sceneTitle = document.getElementById("scene-title");
+    const sceneWeatherTag = document.getElementById("scene-weather-tag");
     const outcomeBanner = document.getElementById("outcome-banner");
     const storyTextBox = document.getElementById("story-text-box");
     const decisionPrompt = document.getElementById("decision-prompt");
@@ -363,6 +658,9 @@
     const finalInventory = document.getElementById("final-inventory");
     const playAgainBtn = document.getElementById("play-again-btn");
 
+    // =========================================================================
+    // 4. STORY ACTS & BRANCHING RPG LOGIC
+    // =========================================================================
     function getStoryActs() {
       const { cadetName, drakeName, drakeColor, affinityPower, trainingYears, inventory } = gameState;
 
@@ -389,6 +687,7 @@
         {
           act: "ACT I • THE GALE SPAN",
           title: "The Wind-Lashed Viaduct",
+          weather: "⛈️ Lightning & Driving Rain",
           paragraphs: [
             `After ${trainingYears} brutal ${trainingYears === 1 ? "year" : "years"} of preparation at Valkor Citadel, ${cadetName} stood at the edge of the narrow stone span high above the roaring chasm.`,
             `Rain lashed across the slick stone as thunder shook the cliffs. Halfway across the span, a rival cadet stepped directly into ${cadetName}'s path with a drawn dagger, determined to thin the ranks before the Bonding Trial even began.`
@@ -401,6 +700,8 @@
               subtext: "Aggressive • -15 Health | +20% Drake Bond | Loot: Rival's Obsidian Blade",
               effect: () => {
                 updateStats(-15, 20, "Rival's Obsidian Blade");
+                triggerActionFlash("magic", resolveAffinityColor(affinityPower));
+                soundEngine.playThunder();
                 return `Sparks of raw ${affinityPower} flared from ${cadetName}'s hands as steel clashed in the rain. Taking a shallow graze to the shoulder (-15 Health), ${cadetName} forced the rival to yield, claimed the Rival's Obsidian Blade, and crossed the span first.`;
               }
             },
@@ -410,6 +711,8 @@
               subtext: "Tactical • -5 Health | +10% Drake Bond | Loot: Gale-Touched Cloak",
               effect: () => {
                 updateStats(-5, 10, "Gale-Touched Cloak");
+                triggerActionFlash("vault", "#38bdf8");
+                soundEngine.playChime(480, 0.22);
                 return `Keeping low against the howling wind, ${cadetName} vaulted along the rain-slicked outer stone edge, scraping their palm (-5 Health) as they slipped past the rival's reach and snatched a discarded Gale-Touched Cloak on the far landing.`;
               }
             }
@@ -418,6 +721,7 @@
         {
           act: "ACT II • THE BONDING TRIAL",
           title: "Cinders in the Canyon",
+          weather: "🔥 Volcanic Ash & Embers",
           paragraphs: [
             `Down in the smoke-filled canyon, the ground shook with the beat of massive wings. With a deafening roar, ${drakeName}—a colossal ${drakeColor} drake—landed directly in front of ${cadetName}, blowing scorching smoke across the blackened stone to test whether the cadet would run.`,
             `Just yards away, a smaller, swift storm-winged drake watched closely from a rocky ledge, dipping one wing slightly.`
@@ -430,6 +734,8 @@
               subtext: "Fearless • -10 Health | +35% Drake Bond",
               effect: () => {
                 updateStats(-10, 35, null);
+                triggerActionFlash("bond", resolveAffinityColor(affinityPower));
+                soundEngine.playThunder();
                 return `Refusing to kneel despite the blistering heat (-10 Health), ${cadetName} stood firm and let waves of ${affinityPower} surge outward. ${drakeName}'s golden eyes narrowed in fierce respect—an unbreakable telepathic bond snapped into place.`;
               }
             },
@@ -439,6 +745,8 @@
               subtext: "Calculated • +0 Health Loss | +25% Drake Bond | Loot: Scale-Ward Charm",
               effect: () => {
                 updateStats(0, 25, "Scale-Ward Charm");
+                triggerActionFlash("bond", "#facc15");
+                soundEngine.playChime(620, 0.3);
                 return `${cadetName} lowered their blade, held their nerve, and stepped calmly toward the swift, cunning drake on the ledge. Impressed by the cadet's restraint, the drake lowered its wing and gifted a shed Scale-Ward Charm before forging a bond.`;
               }
             }
@@ -447,6 +755,7 @@
         {
           act: "ACT III • THE CRUCIBLE",
           title: "Ambush Over the Chasm",
+          weather: "⚡ High-Altitude Squall",
           paragraphs: act3Paragraphs,
           prompt: `How does ${cadetName} counter the shadow-drake ambush?`,
           choices: [
@@ -457,6 +766,8 @@
               effect: () => {
                 const bonusBond = inventory.includes("Rival's Obsidian Blade") ? 35 : 30;
                 updateStats(-20, bonusBond, null);
+                triggerActionFlash("magic", resolveAffinityColor(affinityPower));
+                soundEngine.playThunder();
                 return `Channeling every ounce of power through the fresh bond, ${cadetName} unleashed a blinding surge of ${affinityPower} that drove the shadow-drake crashing back into the storm—leaving ${cadetName} scorched by magic burnout (-20 Health), yet legendary across the wing.`;
               }
             },
@@ -467,12 +778,18 @@
               effect: () => {
                 const healthCost = inventory.includes("Gale-Touched Cloak") ? 0 : -5;
                 updateStats(healthCost, 25, "Wing Leader's Crest");
+                triggerActionFlash("vault", "#facc15");
+                soundEngine.playChime(660, 0.32);
                 return `Syncing mind-to-mind with ${drakeName}, ${cadetName} dove straight through the lightning squall, using the drake's wings to shield the pinned cadets until the squad rallied and drove the beast off.`;
               }
             }
           ]
         }
       ];
+    }
+
+    function triggerActionFlash(type, color) {
+      gameState.actionFlash = { type, color, timer: 1.0 };
     }
 
     function updateStats(healthDelta, bondDelta, newItem) {
@@ -506,10 +823,12 @@
       storyScreen.classList.add("hidden");
       endingScreen.classList.add("hidden");
       screenElement.classList.remove("hidden");
+      resizeStageCanvases();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderEnding(fallen = false) {
+      gameState.isEnding = true;
       showScreen(endingScreen);
       const { cadetName, drakeName, drakeColor, affinityPower, health, bond, inventory } = gameState;
 
@@ -521,6 +840,7 @@
         .join("");
 
       if (fallen || health <= 0) {
+        gameState.endingType = "fallen";
         endingBadge.textContent = "FALLEN IN THE TRIAL";
         endingTitle.textContent = "Claimed by the Spire";
         endingStory.innerHTML = `
@@ -528,6 +848,7 @@
           <p class="story-paragraph">${drakeName} circled low over the stone one last time before banking back into the mist, leaving ${cadetName}'s name etched among the fallen cadets of the wing.</p>
         `;
       } else if (bond >= 65 && health >= 40) {
+        gameState.endingType = "legendary";
         endingBadge.textContent = "TRIAL TRIUMPH";
         endingTitle.textContent = "Legendary Drake Rider";
         endingStory.innerHTML = `
@@ -535,6 +856,7 @@
           <p class="story-paragraph">With ${affinityPower} humming steadily at ${cadetName}'s command, senior commanders at Valkor Citadel marked the pair as a force to watch in every flight to come.</p>
         `;
       } else {
+        gameState.endingType = "survived";
         endingBadge.textContent = "TRIAL SURVIVED";
         endingTitle.textContent = "Scarred & Bonded";
         endingStory.innerHTML = `
@@ -556,11 +878,13 @@
         return;
       }
 
+      gameState.isEnding = false;
       const actData = acts[gameState.currentAct];
       showScreen(storyScreen);
 
       sceneActBadge.textContent = actData.act;
       sceneTitle.textContent = actData.title;
+      sceneWeatherTag.textContent = actData.weather;
 
       if (previousOutcome) {
         outcomeBanner.textContent = previousOutcome;
@@ -604,6 +928,7 @@
         if (targetInput) {
           targetInput.value = pill.dataset.val;
           targetInput.focus();
+          soundEngine.playChime(540, 0.12);
         }
       });
     });
@@ -643,7 +968,10 @@
       gameState.inventory = ["Flight Leathers", "Alloy Daggers"];
       gameState.decisions = [];
       gameState.currentAct = 0;
+      gameState.isEnding = false;
+      gameState.actionFlash = null;
 
+      soundEngine.playChime(580, 0.25);
       hudBar.classList.remove("hidden");
       renderHUD();
       renderCurrentScene(null);
@@ -654,56 +982,1176 @@
       hudBar.classList.add("hidden");
       riderForm.reset();
       setupError.classList.add("hidden");
+      gameState.isEnding = false;
+      gameState.currentAct = 0;
       showScreen(setupScreen);
     });
 
-    // Rising Ember Canvas Animation
-    const canvas = document.getElementById("ember-canvas");
-    const ctx = canvas.getContext("2d");
-    let embers = [];
+    // =========================================================================
+    // 5. FULL-BLEED ATMOSPHERIC VALKOR CITADEL BACKDROP CANVAS (#backdrop-canvas)
+    // =========================================================================
+    const bgCanvas = document.getElementById("backdrop-canvas");
+    const bgCtx = bgCanvas.getContext("2d");
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
+    let bgEmbers = [];
+    let bgLightning = { alpha: 0, x: 0.5, nextTrigger: 3.5 };
+    let soaringDrake = { angle: 0 };
 
-    function createEmbers() {
-      const count = Math.min(45, Math.floor((window.innerWidth * window.innerHeight) / 28000));
-      embers = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2.2 + 0.8,
-        vy: Math.random() * 0.7 + 0.25,
-        vx: (Math.random() - 0.5) * 0.4,
-        alpha: Math.random() * 0.6 + 0.2
+    function resizeBackdrop() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      const count = Math.min(65, Math.floor((bgCanvas.width * bgCanvas.height) / 22000));
+      bgEmbers = Array.from({ length: count }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: Math.random() * 2.3 + 0.7,
+        vy: Math.random() * 0.75 + 0.25,
+        vx: (Math.random() - 0.5) * 0.45,
+        alpha: Math.random() * 0.65 + 0.2,
+        isAsh: Math.random() > 0.65
       }));
     }
 
-    function animateEmbers() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const em of embers) {
-        em.y -= em.vy;
-        em.x += em.vx + Math.sin(em.y * 0.015) * 0.2;
-        if (em.y < -10) {
-          em.y = canvas.height + 10;
-          em.x = Math.random() * canvas.width;
+    function drawCitadelSilhouette(ctx, w, h, time) {
+      // Distant volcanic mountain ridge
+      ctx.fillStyle = "#080b12";
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h * 0.74);
+      ctx.lineTo(w * 0.14, h * 0.58);
+      ctx.lineTo(w * 0.28, h * 0.68);
+      ctx.lineTo(w * 0.46, h * 0.52);
+      ctx.lineTo(w * 0.64, h * 0.66);
+      ctx.lineTo(w * 0.82, h * 0.54);
+      ctx.lineTo(w, h * 0.7);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Valkor Citadel Fortress Spires & Viaduct on the Left-Center Crag
+      const baseX = w * 0.22;
+      const baseY = h * 0.64;
+      ctx.fillStyle = "#05070c";
+
+      // Main Citadel Keep & Towers
+      ctx.fillRect(baseX - 36, baseY - 78, 22, 85);
+      ctx.fillRect(baseX - 10, baseY - 108, 26, 115);
+      ctx.fillRect(baseX + 20, baseY - 68, 18, 75);
+
+      // Spire roofs
+      ctx.beginPath();
+      ctx.moveTo(baseX - 39, baseY - 78);
+      ctx.lineTo(baseX - 25, baseY - 106);
+      ctx.lineTo(baseX - 11, baseY - 78);
+      ctx.moveTo(baseX - 14, baseY - 108);
+      ctx.lineTo(baseX + 3, baseY - 146);
+      ctx.lineTo(baseX + 20, baseY - 108);
+      ctx.moveTo(baseX + 18, baseY - 68);
+      ctx.lineTo(baseX + 29, baseY - 92);
+      ctx.lineTo(baseX + 40, baseY - 68);
+      ctx.fill();
+
+      // Glowing Amber Brazier Windows in Citadel
+      const flicker = 0.65 + Math.sin(time * 5) * 0.2;
+      ctx.fillStyle = `rgba(251, 191, 36, ${flicker})`;
+      ctx.fillRect(baseX - 2, baseY - 94, 4, 8);
+      ctx.fillRect(baseX + 6, baseY - 94, 4, 8);
+      ctx.fillRect(baseX - 2, baseY - 74, 4, 8);
+      ctx.fillRect(baseX - 28, baseY - 62, 3, 6);
+
+      // Stone Viaduct Arch stretching to eastern crag
+      ctx.strokeStyle = "#05070c";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(baseX + 34, baseY - 42);
+      ctx.quadraticCurveTo(w * 0.36, baseY - 34, w * 0.46, h * 0.55);
+      ctx.stroke();
+
+      // Foreground Jagged Cliffs
+      ctx.fillStyle = "#040509";
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h * 0.82);
+      ctx.lineTo(w * 0.18, h * 0.72);
+      ctx.lineTo(w * 0.35, h * 0.86);
+      ctx.lineTo(w * 0.58, h * 0.84);
+      ctx.lineTo(w * 0.78, h * 0.74);
+      ctx.lineTo(w, h * 0.83);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Glowing Volcanic Lava Fissures in Deep Gorge
+      const lavaGlow = 0.25 + Math.sin(time * 2.2) * 0.1;
+      const lavaGrad = ctx.createLinearGradient(0, h * 0.85, 0, h);
+      lavaGrad.addColorStop(0, "rgba(220, 38, 38, 0)");
+      lavaGrad.addColorStop(1, `rgba(234, 88, 12, ${lavaGlow})`);
+      ctx.fillStyle = lavaGrad;
+      ctx.fillRect(0, h * 0.85, w, h * 0.15);
+    }
+
+    function drawSoaringSilhouette(ctx, w, h, time) {
+      soaringDrake.angle = time * 0.42;
+      const cx = w * 0.65 + Math.cos(soaringDrake.angle) * (w * 0.18);
+      const cy = h * 0.24 + Math.sin(soaringDrake.angle * 2) * (h * 0.05);
+      const flap = Math.sin(time * 6.5) * 14;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(0.85, 0.85);
+      ctx.fillStyle = "rgba(8, 11, 19, 0.85)";
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.25)";
+      ctx.lineWidth = 1;
+
+      // Body & Tail
+      ctx.beginPath();
+      ctx.moveTo(-26, 2);
+      ctx.quadraticCurveTo(0, -4, 18, 0);
+      ctx.lineTo(26, -3);
+      ctx.lineTo(20, 3);
+      ctx.quadraticCurveTo(0, 5, -26, 2);
+      ctx.fill();
+
+      // Sweeping Wings
+      ctx.beginPath();
+      ctx.moveTo(-4, 0);
+      ctx.quadraticCurveTo(-12, -22 + flap, -30, -18 + flap * 1.2);
+      ctx.quadraticCurveTo(-14, -6 + flap * 0.5, 6, 0);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function renderBackdrop(time, dt) {
+      const w = bgCanvas.width;
+      const h = bgCanvas.height;
+
+      // Stormy Twilight Sky Gradient
+      const skyGrad = bgCtx.createLinearGradient(0, 0, 0, h);
+      skyGrad.addColorStop(0, "#05070e");
+      skyGrad.addColorStop(0.42, "#0d1324");
+      skyGrad.addColorStop(0.75, "#191528");
+      skyGrad.addColorStop(1, "#07080d");
+      bgCtx.fillStyle = skyGrad;
+      bgCtx.fillRect(0, 0, w, h);
+
+      // Subtle Moon / Storm Cloud Halo
+      const moonGrad = bgCtx.createRadialGradient(w * 0.72, h * 0.2, 10, w * 0.72, h * 0.2, w * 0.35);
+      moonGrad.addColorStop(0, "rgba(212, 175, 55, 0.14)");
+      moonGrad.addColorStop(0.5, "rgba(56, 189, 248, 0.05)");
+      moonGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      bgCtx.fillStyle = moonGrad;
+      bgCtx.fillRect(0, 0, w, h);
+
+      // Periodic Distant Lightning Flash in Sky
+      bgLightning.nextTrigger -= dt;
+      if (bgLightning.nextTrigger <= 0) {
+        bgLightning.alpha = 0.55;
+        bgLightning.x = 0.2 + Math.random() * 0.6;
+        bgLightning.nextTrigger = 4.5 + Math.random() * 6;
+      }
+      if (bgLightning.alpha > 0.01) {
+        const lx = w * bgLightning.x;
+        const flashGrad = bgCtx.createRadialGradient(lx, h * 0.18, 5, lx, h * 0.25, w * 0.45);
+        flashGrad.addColorStop(0, `rgba(186, 230, 253, ${bgLightning.alpha * 0.45})`);
+        flashGrad.addColorStop(1, "rgba(186, 230, 253, 0)");
+        bgCtx.fillStyle = flashGrad;
+        bgCtx.fillRect(0, 0, w, h);
+
+        // Distant forked bolt
+        if (bgLightning.alpha > 0.32) {
+          bgCtx.strokeStyle = `rgba(224, 242, 254, ${bgLightning.alpha})`;
+          bgCtx.lineWidth = 1.6;
+          bgCtx.beginPath();
+          bgCtx.moveTo(lx, h * 0.05);
+          bgCtx.lineTo(lx - 14, h * 0.22);
+          bgCtx.lineTo(lx + 8, h * 0.34);
+          bgCtx.lineTo(lx - 10, h * 0.52);
+          bgCtx.stroke();
         }
+        bgLightning.alpha *= 0.88;
+      }
+
+      drawSoaringSilhouette(bgCtx, w, h, time);
+      drawCitadelSilhouette(bgCtx, w, h, time);
+
+      // Rising Embers & Drifting Ash
+      for (const em of bgEmbers) {
+        em.y -= em.vy;
+        em.x += em.vx + Math.sin(em.y * 0.012 + time) * 0.25;
+        if (em.y < -10) {
+          em.y = h + 10;
+          em.x = Math.random() * w;
+        }
+        bgCtx.beginPath();
+        bgCtx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = em.isAsh
+          ? `rgba(148, 163, 184, ${em.alpha * 0.5})`
+          : `rgba(251, 191, 36, ${em.alpha})`;
+        bgCtx.fill();
+      }
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE 2D <CANVAS> STAGE RENDERER (#scene-canvas & #ending-canvas)
+    // =========================================================================
+    const sceneCanvas = document.getElementById("scene-canvas");
+    const sceneCtx = sceneCanvas.getContext("2d");
+    const endingCanvas = document.getElementById("ending-canvas");
+    const endingCtx = endingCanvas.getContext("2d");
+
+    // Pre-seeded stage particles (raindrops, canyon sparks, affinity particles)
+    const stageRain = Array.from({ length: 85 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      len: Math.random() * 16 + 10,
+      speed: Math.random() * 0.95 + 0.85
+    }));
+
+    const stageSparks = Array.from({ length: 45 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 2.5 + 0.9,
+      speed: Math.random() * 0.35 + 0.15,
+      drift: (Math.random() - 0.5) * 0.25
+    }));
+
+    function resizeStageCanvases() {
+      [sceneCanvas, endingCanvas].forEach(c => {
+        if (!c || !c.parentElement) return;
+        const rect = c.parentElement.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          c.width = Math.floor(rect.width * dpr);
+          c.height = Math.floor(rect.height * dpr);
+        }
+      });
+    }
+
+    // Helper: Draw Detailed Armored Cadet Silhouette & Affinity Aura
+    function drawCadetSprite(ctx, x, y, scale, time, options = {}) {
+      const { facing = 1, hasCloak = false, hasBlade = false, hasCharm = false, affinityColor = "#38bdf8", bob = true } = options;
+      const breath = bob ? Math.sin(time * 4) * 1.8 : 0;
+
+      ctx.save();
+      ctx.translate(x, y + breath);
+      ctx.scale(scale * facing, scale);
+
+      // Scale-Ward Charm Protective Runic Ring
+      if (hasCharm) {
+        const aura = ctx.createRadialGradient(0, -26, 4, 0, -26, 38);
+        aura.addColorStop(0, "rgba(250, 204, 21, 0.42)");
+        aura.addColorStop(1, "rgba(250, 204, 21, 0)");
+        ctx.fillStyle = aura;
         ctx.beginPath();
-        ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(251, 191, 36, ${em.alpha})`;
+        ctx.arc(0, -26, 38, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(253, 224, 71, 0.55)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(0, -26, 26 + Math.sin(time * 4) * 2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Billowing Gale-Touched Cloak
+      if (hasCloak) {
+        const wave = Math.sin(time * 8.5) * 7;
+        ctx.fillStyle = "#0f2942";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(-4, -40);
+        ctx.quadraticCurveTo(-26, -24 + wave, -36, -2 + wave);
+        ctx.lineTo(-10, -4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Striding Armored Boots & Greaves
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-4, -18);
+      ctx.lineTo(-8, 0);
+      ctx.moveTo(4, -18);
+      ctx.lineTo(9, 0);
+      ctx.stroke();
+
+      // Fitted Rider Breastplate & Shoulder Pauldron
+      ctx.fillStyle = "#090d16";
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-9, -41);
+      ctx.lineTo(9, -41);
+      ctx.lineTo(7, -18);
+      ctx.lineTo(-7, -18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Head & Flowing Hair / Hood
+      ctx.fillStyle = "#e2e8f0";
+      ctx.beginPath();
+      ctx.arc(0, -48, 6.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Extended Sword Arm
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 3.8;
+      ctx.beginPath();
+      ctx.moveTo(6, -36);
+      ctx.lineTo(19, -29);
+      ctx.stroke();
+
+      // Rune-Etched Dagger / Rival's Obsidian Blade
+      ctx.strokeStyle = hasBlade ? "#c084fc" : "#e2e8f0";
+      ctx.lineWidth = hasBlade ? 2.8 : 2;
+      ctx.beginPath();
+      ctx.moveTo(19, -29);
+      ctx.lineTo(35, -39);
+      ctx.stroke();
+
+      // Crossguard
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(17, -33);
+      ctx.lineTo(22, -26);
+      ctx.stroke();
+
+      // Crackling Affinity Energy in Off-Hand
+      const sparkRadius = 3.5 + Math.sin(time * 12) * 1.2;
+      const handGlow = ctx.createRadialGradient(-10, -28, 1, -10, -28, 14);
+      handGlow.addColorStop(0, affinityColor);
+      handGlow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = handGlow;
+      ctx.beginPath();
+      ctx.arc(-10, -28, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(-10, -28, sparkRadius * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Helper: Render Affinity-Specific Particle & Energy Effects Around Drake/Maw
+    function drawAffinityParticles(ctx, originX, originY, dirX, time, affinityInput, color) {
+      const a = (affinityInput || "").toLowerCase();
+      ctx.save();
+
+      if (a.includes("storm") || a.includes("light") || a.includes("thunder")) {
+        // Jagged Lightning Arcs
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.shadowColor = "#38bdf8";
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 1.8;
+        for (let b = 0; b < 3; b++) {
+          ctx.beginPath();
+          let px = originX;
+          let py = originY + (b - 1) * 8;
+          ctx.moveTo(px, py);
+          for (let s = 1; s <= 4; s++) {
+            px += dirX * (14 + Math.sin(time * 25 + b * 3 + s) * 6);
+            py += Math.sin(time * 30 + s * 5 + b) * 11;
+            ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+      } else if (a.includes("frost") || a.includes("ice") || a.includes("cold")) {
+        // Crystalline Ice Shards
+        ctx.fillStyle = "#cffafe";
+        ctx.strokeStyle = "#22d3ee";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 6; i++) {
+          const dist = ((time * 55 + i * 16) % 75) + 10;
+          const sx = originX + dirX * dist;
+          const sy = originY + Math.sin(time * 4 + i * 1.4) * 18;
+          ctx.beginPath();
+          ctx.moveTo(sx + dirX * 8, sy);
+          ctx.lineTo(sx, sy - 4);
+          ctx.lineTo(sx - dirX * 5, sy);
+          ctx.lineTo(sx, sy + 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      } else if (a.includes("shadow") || a.includes("dark") || a.includes("void")) {
+        // Swirling Dark-Violet Tendrils
+        for (let i = 0; i < 5; i++) {
+          const prog = ((time * 0.9 + i * 0.2) % 1);
+          const sx = originX + dirX * prog * 72;
+          const sy = originY + Math.sin(prog * Math.PI * 2 + i) * 16;
+          ctx.fillStyle = `rgba(147, 51, 234, ${(1 - prog) * 0.65})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (1 - prog) * 9 + 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (a.includes("mind") || a.includes("psychic") || a.includes("sense")) {
+        // Concentric Astral Pulse Rings
+        for (let i = 0; i < 3; i++) {
+          const prog = ((time * 0.8 + i * 0.33) % 1);
+          ctx.strokeStyle = `rgba(244, 114, 182, ${(1 - prog) * 0.8})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.ellipse(originX + dirX * prog * 60, originY, 6 + prog * 14, 14 + prog * 22, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        // Emberward / Default Golden-Crimson Flame Stream
+        const flameGrad = ctx.createLinearGradient(originX, originY, originX + dirX * 85, originY);
+        flameGrad.addColorStop(0, "rgba(254, 240, 138, 0.9)");
+        flameGrad.addColorStop(0.45, "rgba(249, 115, 22, 0.55)");
+        flameGrad.addColorStop(1, "rgba(220, 38, 38, 0)");
+        ctx.fillStyle = flameGrad;
+        ctx.beginPath();
+        ctx.moveTo(originX, originY - 4);
+        ctx.lineTo(originX + dirX * 82, originY - 18 + Math.sin(time * 20) * 6);
+        ctx.lineTo(originX + dirX * 76, originY + 18 + Math.cos(time * 20) * 6);
+        ctx.closePath();
         ctx.fill();
       }
-      requestAnimationFrame(animateEmbers);
+
+      ctx.restore();
+    }
+
+    // Helper: Fierce Anatomical Side-Profile Drake Renderer (Articulated Wing Bones, Armored Neck Plates, Maw Embers)
+    function drawDrakeSprite(ctx, x, y, scale, time, palette, options = {}) {
+      const {
+        facing = -1,
+        wingBeatSpeed = 3.2,
+        isShadowEnemy = false,
+        breathingFire = false,
+        showAffinityAura = false
+      } = options;
+
+      const breath = Math.sin(time * 2.5) * 3.5;
+      const flapPhase = Math.sin(time * wingBeatSpeed);
+      const wingTipY = flapPhase * 34;
+      const elbowY = flapPhase * 16;
+
+      ctx.save();
+      ctx.translate(x, y + breath);
+      ctx.scale(scale * facing, scale);
+
+      // 1. Ambient Scale Aura
+      const glowGrad = ctx.createRadialGradient(-8, -36, 12, -8, -36, 125);
+      glowGrad.addColorStop(0, palette.glow);
+      glowGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glowGrad;
+      ctx.beginPath();
+      ctx.arc(-8, -36, 125, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Far Wing (Darkened for 3D Depth)
+      ctx.fillStyle = palette.wing;
+      ctx.beginPath();
+      ctx.moveTo(-6, -48);
+      ctx.lineTo(-34, -92 + elbowY * 0.7);
+      ctx.lineTo(-88, -74 + wingTipY * 0.85);
+      ctx.quadraticCurveTo(-60, -54 + elbowY * 0.4, -22, -38);
+      ctx.closePath();
+      ctx.fill();
+
+      // 3. Whip-Like Segmented Tail with Razor Fluke
+      const tailWave1 = Math.cos(time * 3.1) * 9;
+      const tailWave2 = Math.sin(time * 3.1) * 14;
+      ctx.strokeStyle = palette.body;
+      ctx.lineWidth = 12;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-42, -22);
+      ctx.bezierCurveTo(-78, -10 + tailWave1, -106, -44 + tailWave2, -138, -28 + tailWave2);
+      ctx.stroke();
+
+      // Tapered Inner Tail Highlight
+      ctx.strokeStyle = palette.scale;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-42, -23);
+      ctx.bezierCurveTo(-78, -11 + tailWave1, -106, -45 + tailWave2, -138, -28 + tailWave2);
+      ctx.stroke();
+
+      // Razor Tail Spearhead
+      ctx.fillStyle = palette.highlight;
+      ctx.beginPath();
+      ctx.moveTo(-136, -28 + tailWave2);
+      ctx.lineTo(-154, -36 + tailWave2);
+      ctx.lineTo(-146, -26 + tailWave2);
+      ctx.lineTo(-152, -17 + tailWave2);
+      ctx.closePath();
+      ctx.fill();
+
+      // 4. Muscular Haunches, Forelimbs & Talons
+      // Rear Haunch
+      ctx.fillStyle = palette.body;
+      ctx.strokeStyle = palette.highlight;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-36, -32);
+      ctx.quadraticCurveTo(-50, -18, -42, -4);
+      ctx.lineTo(-26, -4);
+      ctx.quadraticCurveTo(-22, -20, -26, -32);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Forelimb & Hooked Talons
+      ctx.beginPath();
+      ctx.moveTo(14, -30);
+      ctx.lineTo(22, -14);
+      ctx.lineTo(18, -2);
+      ctx.lineTo(28, -2);
+      ctx.lineTo(30, -16);
+      ctx.lineTo(24, -30);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 5. Sleek Anatomical Torso & Armored Sternum Plates
+      ctx.fillStyle = palette.scale;
+      ctx.strokeStyle = palette.highlight;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-44, -24);
+      ctx.bezierCurveTo(-36, -52, 8, -54, 28, -36);
+      ctx.bezierCurveTo(32, -20, 12, -12, -18, -14);
+      ctx.bezierCurveTo(-32, -14, -42, -18, -44, -24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Armored Belly & Chest Scale Plates
+      ctx.strokeStyle = palette.highlight;
+      ctx.lineWidth = 1.3;
+      for (let i = -24; i <= 16; i += 9) {
+        ctx.beginPath();
+        ctx.moveTo(i, -16);
+        ctx.quadraticCurveTo(i + 5, -24, i + 2, -31);
+        ctx.stroke();
+      }
+
+      // Dorsal Back Spines
+      ctx.fillStyle = palette.highlight;
+      for (let s = -34; s <= 4; s += 12) {
+        ctx.beginPath();
+        ctx.moveTo(s, -44);
+        ctx.lineTo(s - 6, -54);
+        ctx.lineTo(s + 5, -45);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 6. Sinuous Armored Neck & Swept Horns
+      ctx.fillStyle = palette.scale;
+      ctx.strokeStyle = palette.highlight;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(18, -42);
+      ctx.bezierCurveTo(32, -62, 36, -80, 44, -92);
+      ctx.lineTo(56, -86);
+      ctx.bezierCurveTo(48, -68, 44, -46, 28, -26);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Neck Ridge Spines
+      ctx.fillStyle = palette.highlight;
+      ctx.beginPath();
+      ctx.moveTo(26, -58);
+      ctx.lineTo(15, -66);
+      ctx.lineTo(31, -66);
+      ctx.moveTo(33, -72);
+      ctx.lineTo(22, -80);
+      ctx.lineTo(38, -80);
+      ctx.fill();
+
+      // 7. Razor-Jawed Side-Profile Head, Horns & Glowing Maw
+      // Swept-Back Obsidian/Metallic Horns
+      ctx.fillStyle = palette.highlight;
+      ctx.beginPath();
+      ctx.moveTo(42, -91);
+      ctx.quadraticCurveTo(22, -108, 6, -106);
+      ctx.quadraticCurveTo(24, -98, 38, -86);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = palette.body;
+      ctx.beginPath();
+      ctx.moveTo(47, -89);
+      ctx.quadraticCurveTo(32, -104, 18, -102);
+      ctx.quadraticCurveTo(32, -94, 44, -84);
+      ctx.closePath();
+      ctx.fill();
+
+      // Upper Skull & Hooked Snout
+      ctx.fillStyle = palette.scale;
+      ctx.strokeStyle = palette.highlight;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(40, -92);
+      ctx.lineTo(58, -94);
+      ctx.lineTo(80, -82);
+      ctx.lineTo(76, -74);
+      ctx.lineTo(54, -76);
+      ctx.lineTo(42, -82);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Glowing Throat & Open Maw Embers
+      ctx.fillStyle = isShadowEnemy ? "#ef4444" : "#f97316";
+      ctx.beginPath();
+      ctx.moveTo(52, -76);
+      ctx.lineTo(74, -74);
+      ctx.lineTo(70, -66);
+      ctx.lineTo(50, -70);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lower Articulated Jaw
+      ctx.fillStyle = palette.body;
+      ctx.strokeStyle = palette.highlight;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(46, -74);
+      ctx.lineTo(73, -66);
+      ctx.lineTo(68, -60);
+      ctx.lineTo(44, -66);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Sharp Fangs
+      ctx.fillStyle = "#fef9c3";
+      ctx.beginPath();
+      ctx.moveTo(72, -74); ctx.lineTo(74, -68); ctx.lineTo(69, -74);
+      ctx.moveTo(64, -75); ctx.lineTo(66, -70); ctx.lineTo(61, -75);
+      ctx.moveTo(67, -65); ctx.lineTo(69, -70); ctx.lineTo(64, -65);
+      ctx.fill();
+
+      // Fierce Slit Eye
+      ctx.fillStyle = isShadowEnemy ? "#ef4444" : palette.eye;
+      ctx.beginPath();
+      ctx.moveTo(53, -86);
+      ctx.lineTo(62, -87);
+      ctx.lineTo(59, -82);
+      ctx.lineTo(52, -83);
+      ctx.closePath();
+      ctx.fill();
+
+      // 8. Foreground Articulated Bat-Wing Membrane & Finger Struts
+      const shoulderX = -4;
+      const shoulderY = -44;
+      const elbowX = -32;
+      const elbowPosY = -98 + elbowY;
+      const tipX = -108;
+      const tipPosY = -82 + wingTipY;
+      const finger2X = -86;
+      const finger2Y = -46 + wingTipY * 0.7;
+      const finger3X = -56;
+      const finger3Y = -36 + elbowY * 0.45;
+
+      // Translucent Inner Wing Membrane Gradient
+      const wingMembrane = ctx.createLinearGradient(shoulderX, elbowPosY, tipX, finger2Y);
+      wingMembrane.addColorStop(0, palette.body);
+      wingMembrane.addColorStop(0.65, palette.scale);
+      wingMembrane.addColorStop(1, palette.wing);
+
+      ctx.fillStyle = wingMembrane;
+      ctx.globalAlpha = 0.92;
+      ctx.beginPath();
+      ctx.moveTo(shoulderX, shoulderY);
+      ctx.lineTo(elbowX, elbowPosY);
+      ctx.lineTo(tipX, tipPosY);
+      ctx.quadraticCurveTo(-92, -62 + wingTipY * 0.85, finger2X, finger2Y);
+      ctx.quadraticCurveTo(-70, -44 + elbowY * 0.55, finger3X, finger3Y);
+      ctx.quadraticCurveTo(-34, -38, -18, -32);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1.0;
+
+      // Articulated Wing Bone Struts & Wing-Claw Hook
+      ctx.strokeStyle = palette.highlight;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(shoulderX, shoulderY);
+      ctx.lineTo(elbowX, elbowPosY);
+      ctx.lineTo(tipX, tipPosY);
+      ctx.stroke();
+
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(elbowX, elbowPosY);
+      ctx.lineTo(finger2X, finger2Y);
+      ctx.moveTo(elbowX, elbowPosY);
+      ctx.lineTo(finger3X, finger3Y);
+      ctx.stroke();
+
+      // Wing-Joint Claw
+      ctx.fillStyle = palette.highlight;
+      ctx.beginPath();
+      ctx.moveTo(elbowX, elbowPosY);
+      ctx.lineTo(elbowX + 6, elbowPosY - 10);
+      ctx.lineTo(elbowX - 4, elbowPosY - 3);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+
+      // 9. Optional Breath / Affinity Particle Stream in World Space
+      if (breathingFire && Math.sin(time * 2.1) > 0.25) {
+        const mawX = x + facing * 74 * scale;
+        const mawY = y + breath - 68 * scale;
+        drawAffinityParticles(
+          ctx,
+          mawX,
+          mawY,
+          facing,
+          time,
+          showAffinityAura ? gameState.affinityPower : "Emberward",
+          palette.highlight
+        );
+      }
+    }
+
+    // ACT I SCENE: THE GALE SPAN (Stone Viaduct Over Volcanic Chasm, Clashing Silhouettes)
+    function renderAct1Scene(ctx, w, h, time) {
+      // Stormy Abyss Sky
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, "#050812");
+      sky.addColorStop(0.55, "#111a2f");
+      sky.addColorStop(1, "#1c0a0d");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Periodic Lightning Flash
+      const boltCycle = Math.sin(time * 1.9);
+      if (boltCycle > 0.92) {
+        ctx.fillStyle = "rgba(186, 230, 253, 0.24)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.72, 0);
+        ctx.lineTo(w * 0.68, h * 0.28);
+        ctx.lineTo(w * 0.74, h * 0.45);
+        ctx.lineTo(w * 0.67, h * 0.72);
+        ctx.stroke();
+      }
+
+      // Jagged Chasm Cliffs Framing Left & Right
+      ctx.fillStyle = "#080b14";
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h * 0.28);
+      ctx.lineTo(w * 0.15, h * 0.64);
+      ctx.lineTo(w * 0.15, h);
+      ctx.moveTo(w, h);
+      ctx.lineTo(w, h * 0.25);
+      ctx.lineTo(w * 0.85, h * 0.64);
+      ctx.lineTo(w * 0.85, h);
+      ctx.fill();
+
+      // Glowing Volcanic Chasm Below Bridge
+      const chasmGlow = ctx.createLinearGradient(0, h * 0.72, 0, h);
+      chasmGlow.addColorStop(0, "rgba(234, 88, 12, 0)");
+      chasmGlow.addColorStop(1, `rgba(234, 88, 12, ${0.26 + Math.sin(time * 3) * 0.08})`);
+      ctx.fillStyle = chasmGlow;
+      ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+      // Narrow Stone Viaduct Span
+      const bridgeY = h * 0.72;
+      ctx.fillStyle = "#1e293b";
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 2;
+      ctx.fillRect(w * 0.08, bridgeY, w * 0.84, 16);
+      ctx.strokeRect(w * 0.08, bridgeY, w * 0.84, 16);
+
+      // Viaduct Arch Supports
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(w * 0.32, bridgeY + 56, 44, Math.PI, 0);
+      ctx.arc(w * 0.68, bridgeY + 56, 44, Math.PI, 0);
+      ctx.stroke();
+
+      // Player Cadet vs Rival Cadet Clashing on the Span
+      const scale = Math.max(0.85, Math.min(1.25, h / 260));
+      const affColor = resolveAffinityColor(gameState.affinityPower);
+
+      drawCadetSprite(ctx, w * 0.36, bridgeY, scale, time, {
+        facing: 1,
+        hasCloak: gameState.inventory.includes("Gale-Touched Cloak"),
+        hasBlade: gameState.inventory.includes("Rival's Obsidian Blade"),
+        affinityColor: affColor
+      });
+
+      drawCadetSprite(ctx, w * 0.60, bridgeY, scale * 1.04, time + 1.2, {
+        facing: -1,
+        hasCloak: false,
+        hasBlade: false,
+        affinityColor: "#ef4444"
+      });
+
+      // Clashing Steel & Affinity Sparks Between Fighters
+      const clashX = w * 0.48;
+      const clashY = bridgeY - 34 * scale;
+      const sparkPulse = 0.5 + Math.sin(time * 16) * 0.5;
+      const clashGlow = ctx.createRadialGradient(clashX, clashY, 2, clashX, clashY, 26);
+      clashGlow.addColorStop(0, "#ffffff");
+      clashGlow.addColorStop(0.4, affColor);
+      clashGlow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = clashGlow;
+      ctx.globalAlpha = sparkPulse;
+      ctx.beginPath();
+      ctx.arc(clashX, clashY, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      // Driving Diagonal Rain
+      ctx.strokeStyle = "rgba(186, 230, 253, 0.36)";
+      ctx.lineWidth = 1.2;
+      for (const r of stageRain) {
+        r.y += r.speed * 0.026;
+        r.x -= r.speed * 0.009;
+        if (r.y > 1) { r.y = 0; r.x = Math.random(); }
+        if (r.x < 0) r.x = 1;
+        const rx = r.x * w;
+        const ry = r.y * h;
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 5, ry + r.len);
+        ctx.stroke();
+      }
+    }
+
+    // ACT II SCENE: THE BONDING TRIAL (Scorched Basalt Canyon, Custom-Colored Drake Facing Cadet)
+    function renderAct2Scene(ctx, w, h, time) {
+      const palette = resolveDrakePalette(gameState.drakeColor);
+
+      // Scorched Smoky Canyon Sky
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, "#0f070c");
+      sky.addColorStop(0.55, "#271115");
+      sky.addColorStop(1, "#0c0709");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Left Basalt Outcrop & Perched Storm-Winged Drake
+      ctx.fillStyle = "#140b0e";
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h * 0.42);
+      ctx.lineTo(w * 0.22, h * 0.46);
+      ctx.lineTo(w * 0.31, h * 0.8);
+      ctx.lineTo(0, h * 0.8);
+      ctx.closePath();
+      ctx.fill();
+
+      drawDrakeSprite(ctx, w * 0.14, h * 0.43, Math.max(0.32, h / 740), time + 1.5, {
+        body: "#0f172a",
+        scale: "#38bdf8",
+        wing: "#020617",
+        highlight: "#bae6fd",
+        eye: "#fde047",
+        glow: "rgba(56, 189, 248, 0.28)"
+      }, { facing: 1, wingBeatSpeed: 1.6 });
+
+      // Scorched Basalt Floor & Lava Fissures
+      const floorY = h * 0.81;
+      ctx.fillStyle = "#080609";
+      ctx.fillRect(0, floorY, w, h - floorY);
+
+      ctx.strokeStyle = "#f97316";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.14, floorY + 12);
+      ctx.lineTo(w * 0.38, floorY + 24);
+      ctx.lineTo(w * 0.56, floorY + 10);
+      ctx.lineTo(w * 0.84, floorY + 26);
+      ctx.stroke();
+
+      // Cadet Standing Ground on Left-Center
+      const scale = Math.max(0.85, Math.min(1.2, h / 260));
+      drawCadetSprite(ctx, w * 0.30, floorY, scale, time, {
+        facing: 1,
+        hasCloak: gameState.inventory.includes("Gale-Touched Cloak"),
+        hasBlade: gameState.inventory.includes("Rival's Obsidian Blade"),
+        hasCharm: gameState.inventory.includes("Scale-Ward Charm"),
+        affinityColor: resolveAffinityColor(gameState.affinityPower)
+      });
+
+      // Colossal Custom-Colored Drake Facing Cadet on Right
+      drawDrakeSprite(ctx, w * 0.69, floorY, scale * 1.15, time, palette, {
+        facing: -1,
+        wingBeatSpeed: 3.1,
+        breathingFire: true,
+        showAffinityAura: true
+      });
+
+      // Rising Canyon Sparks
+      for (const sp of stageSparks) {
+        sp.y -= sp.speed * 0.018;
+        sp.x += sp.drift * 0.01;
+        if (sp.y < 0) { sp.y = 1; sp.x = Math.random(); }
+        ctx.fillStyle = "rgba(251, 146, 60, 0.7)";
+        ctx.beginPath();
+        ctx.arc(sp.x * w, sp.y * h, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // ACT III SCENE: THE CRUCIBLE (High-Altitude Aerial Dogfight Over Jagged Peaks)
+    function renderAct3Scene(ctx, w, h, time) {
+      const palette = resolveDrakePalette(gameState.drakeColor);
+
+      // Thunderhead Sky
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, "#040712");
+      sky.addColorStop(0.52, "#131b33");
+      sky.addColorStop(1, "#080b16");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Scrolling Jagged Mountain Peaks Below
+      ctx.fillStyle = "#060912";
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 45) {
+        const peak = h * 0.78 + Math.sin((x + time * 110) * 0.015) * 26;
+        ctx.lineTo(x, peak);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+
+      const scale = Math.max(0.75, Math.min(1.05, h / 280));
+      const playerX = w * 0.30;
+      const playerY = h * 0.58 + Math.sin(time * 3.6) * 10;
+
+      // Player's Bonded Drake in Aerial Combat
+      drawDrakeSprite(ctx, playerX, playerY, scale, time, palette, {
+        facing: 1,
+        wingBeatSpeed: 6.4,
+        breathingFire: true,
+        showAffinityAura: true
+      });
+
+      // Cadet Riding Atop Drake's Shoulders
+      drawCadetSprite(ctx, playerX + 10 * scale, playerY - 40 * scale, scale * 0.72, time, {
+        facing: 1,
+        hasCloak: gameState.inventory.includes("Gale-Touched Cloak"),
+        hasBlade: gameState.inventory.includes("Rival's Obsidian Blade"),
+        hasCharm: gameState.inventory.includes("Scale-Ward Charm"),
+        affinityColor: resolveAffinityColor(gameState.affinityPower),
+        bob: false
+      });
+
+      // Jagged Shadow-Wyvern Diving from Upper Right
+      const enemyX = w * 0.74;
+      const enemyY = h * 0.42 + Math.cos(time * 4.2) * 12;
+      drawDrakeSprite(ctx, enemyX, enemyY, scale * 1.12, time + 0.7, {
+        body: "#09090b",
+        scale: "#18181b",
+        wing: "#000000",
+        highlight: "#ef4444",
+        eye: "#ef4444",
+        glow: "rgba(220, 38, 38, 0.45)"
+      }, {
+        facing: -1,
+        wingBeatSpeed: 7.2,
+        isShadowEnemy: true
+      });
+    }
+
+    // ENDING SCENE: TRIUMPHANT DAWN CLIFF VISTA OR FALLEN MEMORIAL PYRE
+    function renderEndingScene(ctx, w, h, time) {
+      const palette = resolveDrakePalette(gameState.drakeColor);
+      const isFallen = gameState.endingType === "fallen";
+
+      if (isFallen) {
+        // Somber Rain-Swept Memorial Pyre
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, "#04060b");
+        sky.addColorStop(1, "#111827");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = "#080c15";
+        ctx.fillRect(0, h * 0.76, w, h * 0.24);
+
+        // Basalt Memorial Spire & Eternal Flame
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.45, h * 0.76);
+        ctx.lineTo(w * 0.48, h * 0.42);
+        ctx.lineTo(w * 0.50, h * 0.35);
+        ctx.lineTo(w * 0.52, h * 0.42);
+        ctx.lineTo(w * 0.55, h * 0.76);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Flickering Memorial Pyre Flame
+        const flameH = 22 + Math.sin(time * 12) * 5;
+        const pyreGlow = ctx.createRadialGradient(w * 0.5, h * 0.34, 2, w * 0.5, h * 0.34, 34);
+        pyreGlow.addColorStop(0, "rgba(251, 191, 36, 0.9)");
+        pyreGlow.addColorStop(0.5, "rgba(234, 88, 12, 0.45)");
+        pyreGlow.addColorStop(1, "rgba(234, 88, 12, 0)");
+        ctx.fillStyle = pyreGlow;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.34, flameH, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Drake Circling High in Mist
+        drawDrakeSprite(ctx, w * 0.73, h * 0.32, 0.54, time, palette, {
+          facing: -1,
+          wingBeatSpeed: 3.4
+        });
+      } else {
+        // Golden Dawn Breaking Over Valkor Peaks
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, "#0c1326");
+        sky.addColorStop(0.55, "#78350f");
+        sky.addColorStop(1, "#f59e0b");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Rising Sun Halo
+        const sun = ctx.createRadialGradient(w * 0.5, h * 0.72, 10, w * 0.5, h * 0.72, w * 0.44);
+        sun.addColorStop(0, "rgba(254, 240, 138, 0.88)");
+        sun.addColorStop(0.4, "rgba(251, 191, 36, 0.32)");
+        sun.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, w, h);
+
+        // Cliff Overlook
+        const cliffY = h * 0.79;
+        ctx.fillStyle = "#080a0f";
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        ctx.lineTo(0, cliffY);
+        ctx.lineTo(w * 0.8, cliffY);
+        ctx.lineTo(w * 0.9, h);
+        ctx.closePath();
+        ctx.fill();
+
+        const scale = Math.max(0.85, Math.min(1.15, h / 260));
+        // Cadet & Bonded Drake Standing Side-by-Side
+        drawCadetSprite(ctx, w * 0.35, cliffY, scale, time, {
+          facing: 1,
+          hasCloak: gameState.inventory.includes("Gale-Touched Cloak"),
+          hasBlade: gameState.inventory.includes("Rival's Obsidian Blade"),
+          hasCharm: gameState.inventory.includes("Scale-Ward Charm"),
+          affinityColor: resolveAffinityColor(gameState.affinityPower)
+        });
+
+        drawDrakeSprite(ctx, w * 0.64, cliffY, scale * 1.12, time, palette, {
+          facing: -1,
+          wingBeatSpeed: 2.2
+        });
+      }
+    }
+
+    // Overlay Label & Action Effect Flash on Active Stage Canvas
+    function renderStageOverlay(ctx, w, h, dt) {
+      // Action flash burst when player makes a decision
+      if (gameState.actionFlash && gameState.actionFlash.timer > 0) {
+        const f = gameState.actionFlash;
+        ctx.save();
+        ctx.fillStyle = f.color;
+        ctx.globalAlpha = f.timer * 0.32;
+        ctx.fillRect(0, 0, w, h);
+
+        // Radial energy ring
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 4;
+        ctx.globalAlpha = f.timer * 0.85;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, (1 - f.timer) * w * 0.45 + 20, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        f.timer -= dt * 1.6;
+        if (f.timer <= 0) gameState.actionFlash = null;
+      }
+
+      // Subtle corner caption showing Cadet & Drake names
+      if (gameState.cadetName) {
+        ctx.save();
+        ctx.fillStyle = "rgba(9, 11, 16, 0.72)";
+        ctx.beginPath();
+        ctx.roundRect(12, 12, 235, 28, 6);
+        ctx.fill();
+
+        ctx.font = "600 12px Inter, sans-serif";
+        ctx.fillStyle = "#fde047";
+        ctx.fillText(`${gameState.cadetName} & ${gameState.drakeName}`, 22, 30);
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // 7. MASTER 60FPS ANIMATION LOOP
+    // =========================================================================
+    let lastTimestamp = 0;
+
+    function masterLoop(timestamp) {
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000 || 0.016);
+      lastTimestamp = timestamp;
+      const time = timestamp / 1000;
+
+      // 1. Always render full-bleed Valkor Citadel backdrop
+      renderBackdrop(time, dt);
+
+      // 2. Render active Story Stage Canvas if visible
+      if (!storyScreen.classList.contains("hidden") && sceneCanvas.width > 0) {
+        const w = sceneCanvas.width;
+        const h = sceneCanvas.height;
+        sceneCtx.clearRect(0, 0, w, h);
+
+        if (gameState.currentAct === 0) renderAct1Scene(sceneCtx, w, h, time);
+        else if (gameState.currentAct === 1) renderAct2Scene(sceneCtx, w, h, time);
+        else renderAct3Scene(sceneCtx, w, h, time);
+
+        renderStageOverlay(sceneCtx, w, h, dt);
+      }
+
+      // 3. Render Ending Stage Canvas if visible
+      if (!endingScreen.classList.contains("hidden") && endingCanvas.width > 0) {
+        const w = endingCanvas.width;
+        const h = endingCanvas.height;
+        endingCtx.clearRect(0, 0, w, h);
+        renderEndingScene(endingCtx, w, h, time);
+        renderStageOverlay(endingCtx, w, h, dt);
+      }
+
+      requestAnimationFrame(masterLoop);
     }
 
     window.addEventListener("resize", () => {
-      resizeCanvas();
-      createEmbers();
+      resizeBackdrop();
+      resizeStageCanvases();
     });
 
-    resizeCanvas();
-    createEmbers();
-    animateEmbers();
+    window.onload = () => {
+      resizeBackdrop();
+      resizeStageCanvases();
+      requestAnimationFrame(masterLoop);
+    };
   </script>
 </body>
 </html>
